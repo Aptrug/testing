@@ -134,7 +134,7 @@ The two NAT rules forward host port 2222 to the live system's SSH (22) and host 
 
 ## 3. Boot the live ISO and get SSH
 
-You type into the VirtualBox window only in 3.2 and at the disk passphrase prompt in 8.1. Everything else runs over SSH.
+You type into the VirtualBox window only in 3.2, for one Enter keypress at the end of 7.2, and at the disk passphrase prompt in 8.1. Everything else runs over SSH.
 
 ### 3.1 Boot the live ISO
 
@@ -588,7 +588,9 @@ cryptsetup close sda5_crypt
 poweroff
 ```
 
-Each command undoes one layer of section 4 from the top down: filesystems, swap, volume group, LUKS. Skip a layer and the next one complains that the device is busy. `poweroff` ends your SSH session and shuts the VM down.
+Each command undoes one layer of section 4 from the top down: filesystems, swap, volume group, LUKS. Skip a layer and the next one complains that the device is busy. `poweroff` ends your SSH session and starts shutting the VM down.
+
+The live image may stop at a prompt asking you to press Enter to continue (the exact wording depends on the image), and the VM stays on until you do. Switch to the VirtualBox window, press Enter, and wait until the VM has powered off and its window has closed before you go on to 7.3.
 
 ### 7.3 Detach the ISO
 
