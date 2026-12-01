@@ -141,21 +141,12 @@ sudo apt install -y openssh-server
 **📍 Host terminal**
 
 ```bash
-ssh -p 2222 user@127.0.0.1
+ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 user@localhost
 ```
 
 The live image's default account is `user` with password `live`.
 
-<details>
-<summary>Troubleshooting: "REMOTE HOST IDENTIFICATION HAS CHANGED"</summary>
-
-Every boot of the live ISO is a brand new machine with brand new SSH host keys, so your host remembers a key that no longer matches. Remove the old entry and connect again:
-
-```bash
-ssh-keygen -R "[127.0.0.1]:2222"
-```
-
-</details>
+Every boot of the live ISO is a brand new machine with brand new SSH host keys, so a normal `ssh` would refuse to connect with a "REMOTE HOST IDENTIFICATION HAS CHANGED" warning. The two `-o` options make SSH skip the host key check and keep it out of your `known_hosts` file. That is safe here because the connection never leaves your machine, but do not use these options for real remote servers.
 
 ### 3.4 Become root
 
@@ -651,20 +642,20 @@ sudo /usr/sbin/aa-status
 **📍 Host terminal**
 
 ```bash
-ssh -p 2223 wil@127.0.0.1
+ssh -p 2223 wil@localhost
 ```
 
 Use your own login if it is not `wil`. Accept the fingerprint, enter your user's password and you are in on port 4242 through the forward. Now confirm that root cannot log in over SSH:
 
 ```bash
-ssh -p 2223 root@127.0.0.1
+ssh -p 2223 root@localhost
 ```
 
 <details>
 <summary>Expected output</summary>
 
 ```text
-root@127.0.0.1's password:
+root@localhost's password:
 Permission denied, please try again.
 ```
 
