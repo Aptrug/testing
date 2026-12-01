@@ -22,12 +22,6 @@ Before you start, check on the [Debian releases page](https://www.debian.org/rel
 
 ## 1. Before you start
 
-> [!CAUTION]
-> Never install X.org, Wayland or any other graphics server on this machine. The project subject gives grade 0 for it. This guide only builds a text-mode system, so do not add a desktop later "just to try it".
-
-> [!CAUTION]
-> Never take a VirtualBox snapshot of this VM, not even as a safety net before a risky step. The subject forbids snapshots, and a detected snapshot gives grade 0.
-
 ### How this guide works
 
 - Every phase starts with a small variables block. Variables vanish when you open a new shell, enter the chroot or reconnect over SSH, so re-paste the block whenever that happens.
