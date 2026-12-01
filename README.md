@@ -2,7 +2,7 @@
 
 A step-by-step guide to building a minimal Debian server by hand: LUKS encryption, LVM inside it, an unencrypted `/boot`, GRUB on a BIOS/MBR disk, SSH on port 4242 and a sudo user.
 
-Written and tested with VirtualBox 7.0 on an x86_64 host and Debian 13 (trixie), BIOS/MBR (EFI off). The steps are not tied to those versions: the release name is read from the live ISO instead of being typed in, so a newer release should follow the same steps.
+Written for the Born2beRoot subject, version 5.1, and tested with VirtualBox 7.0 on an x86_64 host and Debian 13 (trixie), BIOS/MBR (EFI off). The steps are not tied to those versions: the release name is read from the live ISO instead of being typed in, so a newer release should follow the same steps.
 
 > [!TIP]
 > **In a hurry?** Skip section 1 and jump straight to [2.1](#21-download-the-live-iso), then follow the blocks in order. Everything you skip is explanation. Two things section 1 would have told you: variables vanish whenever you open a new shell or enter the chroot, so re-paste the variables block of the phase you are in, and the 📍 banner above each step says where it runs (host, live ISO or chroot). The one decision on the way is the layout at [4.0](#40-set-the-variables): mandatory, unless you are going for the bonus.
@@ -525,6 +525,9 @@ passwd "$LOGIN"
 ```
 
 These are placeholders until the password policy is in place (see section 11).
+
+> [!TIP]
+> Don't think too hard about these. Pick something simple and short, because the subject makes you change every password once the password policy is in place, so these won't stay. Just remember them until then.
 
 ### 6.9 sudo
 
