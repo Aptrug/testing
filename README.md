@@ -2,7 +2,7 @@
 
 A step-by-step guide to building a minimal Debian server by hand: LUKS encryption, LVM inside it, an unencrypted `/boot`, GRUB on a BIOS/MBR disk, SSH on port 4242 and a sudo user.
 
-Written and tested with VirtualBox 7.0 on an x86_64 host and Debian 13 (trixie), BIOS/MBR (EFI off). The steps are not tied to those versions: the release name is read from the live ISO instead of being typed in, so a newer release should follow the same steps. Only version-specific output, such as the `os-release` lines in 8.2, may differ.
+Written and tested with VirtualBox 7.0 on an x86_64 host and Debian 13 (trixie), BIOS/MBR (EFI off). The steps are not tied to those versions: the release name is read from the live ISO instead of being typed in, so a newer release should follow the same steps.
 
 > [!TIP]
 > **In a hurry?** Skip section 1 and jump straight to [2.1](#21-download-the-live-iso), then follow the blocks in order. Everything you skip is explanation. Two things section 1 would have told you: variables vanish whenever you open a new shell or enter the chroot, so re-paste the variables block of the phase you are in, and the 📍 banner above each step says where it runs (host, live ISO or chroot). The one decision on the way is the layout at [4.0](#40-set-the-variables): mandatory, unless you are going for the bonus.
@@ -17,7 +17,7 @@ The Debian installer works fine. This guide exists because the installer hides e
 - **The most minimal Debian possible.** `--variant=minbase` is the smallest set debootstrap offers: the essential packages plus what `apt` needs, nothing else. The installer starts from a bigger default set and adds its own helper packages and recommended packages on top, even when you untick every task, and you only find out later what ended up on your machine. Here every extra package is one you typed yourself, so you can explain it. Fewer packages also means less to update and less to attack.
 - **You can answer "why?"** At the defense, "I clicked Next" is not an answer, while "`crypttab` tells the initramfs what to unlock" is. Every step here comes with a short explanation, and the "Understand it" boxes go deeper.
 - **It is a real skill.** Entering a chroot from a live ISO, opening a LUKS container, activating LVM and reinstalling GRUB are exactly what you do when a server refuses to boot. You will have done it once on purpose.
-- **Bragging rights.** "I installed Debian" is a Tuesday. "I built it by hand with debootstrap" ends conversations.
+- **Bragging rights.** You can brag that you installed Debian the hardcore way.
 
 The price is that it takes longer than clicking through the installer. You pay it once, and the rest of this guide is built so that you do not get lost.
 
