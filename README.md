@@ -51,8 +51,6 @@ This guide explains why each step is there, not what every term means. Before yo
 - **Encryption and volumes:** LUKS, LVM (physical volume, volume group, logical volume)
 - **System and network:** chroot, SSH, sudo, AppArmor, systemd, DHCP, DNS, SHA-1
 
-GRUB, initramfs and `crypttab` are left off the list because the "Understand it" boxes cover them.
-
 ### Pick a layout
 
 You build one of two layouts. Pick now, because it decides a few lines in section 4.
