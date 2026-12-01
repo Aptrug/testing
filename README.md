@@ -425,13 +425,10 @@ echo "${LOGIN}42" > /etc/hostname
 The subject wants your login followed by `42`. Now the hosts file:
 
 ```bash
-cat > /etc/hosts <<EOF
-127.0.0.1 localhost
-127.0.1.1 ${LOGIN}42
-EOF
+printf '127.0.0.1 localhost\n127.0.1.1 %s42\n' "$LOGIN" > /etc/hosts
 ```
 
-This heredoc delimiter is not quoted, unlike the later ones, on purpose: it lets the shell fill in `${LOGIN}`.
+Each `\n` ends a line, and `printf` fills the `%s` with your login.
 
 ### 6.6 Disk unlock configuration
 
