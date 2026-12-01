@@ -16,7 +16,6 @@ The Debian installer works fine. This guide exists because building the system b
 - **The same result every time.** Same names, same sizes, same layout, on every run. If something goes wrong, [section 10](#10-start-over) wipes the VM, and the second attempt is the same pastes again, not a new round of clicking.
 - **No guesswork.** Every command has a reason and every installed package has a purpose. The steps were tested and analyzed, so nothing here is "run it and hope it works".
 - **The most minimal Debian possible.** `--variant=minbase` is the smallest set debootstrap offers: the essential packages plus what `apt` needs, nothing else. The installer starts from a bigger default set and adds its own helper packages and recommended packages on top, even when you untick every task, and you only find out later what ended up on your machine. Here every extra package is one you typed yourself, so you can explain it. Fewer packages also means less to update and less to attack.
-- **You can answer "why?"** At the defense, "I clicked Next" is not an answer, while "`crypttab` tells the initramfs what to unlock" is. Every step here comes with a short explanation, and the "Understand it" boxes go deeper.
 - **It is a real skill.** Entering a chroot from a live ISO, opening a LUKS container, activating LVM and reinstalling GRUB are exactly what you do when a server refuses to boot. You will have done it once on purpose.
 - **Bragging rights.** You can brag that you installed Debian the hardcore way.
 
