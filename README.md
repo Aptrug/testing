@@ -376,7 +376,12 @@ mount /dev/sda1 /mnt/boot
 
 Order matters here. Root has to be mounted first, and in the bonus layout `/var` has to be mounted before `/var/log`. Mount them the other way round and `/var` covers your log volume, which then sits there unreachable and quietly empty. The `LVS` order already takes care of it.
 
-The `chmod` line inside the loop sets the sticky bit and world-write permission on `/tmp`, but only when the volume being mounted is the `/tmp` one. A fresh ext4 volume is `755`, and `/tmp` has to be `1777`. On the mandatory layout there is no `tmp` volume, so the line never fires and debootstrap creates `/tmp` with the right permissions later. The `chmod` can make the loop end with a non-zero status when the last entry isn't `/tmp`, which is harmless here.
+<!--
+No chmod 1777 on /tmp is needed here. A fresh ext4 volume is 755, but debootstrap unpacks base-files onto the mounted /tmp volume and dpkg sets the mode to 1777 by itself.
+If you ever want it explicitly, add this line inside the loop:
+  [ "$mp" = /tmp ] && chmod 1777 "/mnt$mp"
+(it makes the loop end with a non-zero status whenever the last entry is not /tmp, which is harmless)
+-->
 
 <details>
 <summary>🛡️ Understand it: why /boot is not encrypted</summary>
@@ -821,6 +826,33 @@ Your submission includes a `signature.txt` with the SHA-1 hash of the VM's `.vdi
 > Hash the `.vdi` only with the VM powered off, and never boot the original VM after that. Any boot writes to the disk, the hash changes, and a signature that does not match gives grade 0.
 >
 > The evaluator must work on a clone, never on the original. Once the evaluation is over, delete the clone together with its files, so that only the original remains.
+
+**📍 Host terminal, then the installed system over SSH**
+
+First power the VM off. Log in (replace `jdoe` with your own login) and shut it down from inside, so the system unmounts its disks cleanly:
+
+```bash
+ssh -p 2223 jdoe@localhost
+sudo poweroff
+```
+
+sudo asks for your user password, and the SSH session ends as the VM goes down. Then check from the host that it is really off:
+
+```bash
+VM=b2b-debian
+VBoxManage showvminfo "$VM" --machinereadable | grep '^VMState='
+```
+
+<details>
+<summary>Expected output</summary>
+
+```text
+VMState="poweroff"
+```
+
+</details>
+
+If it still says `running`, wait a few seconds and run the check again. Do not hash the disk until it says `poweroff`.
 
 **📍 Host terminal**
 
