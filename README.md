@@ -49,7 +49,7 @@ This guide explains why each step is there, not what every term means. Before yo
 - **Virtualization:** NAT and port forwarding, ISO and live ISO, `.vdi` disk image, full clone vs linked clone, snapshot
 - **Disks:** MBR, BIOS vs EFI, primary, extended and logical partitions, ext4, swap, UUID, mounting, `/etc/fstab`
 - **Encryption and volumes:** LUKS, LVM (physical volume, volume group, logical volume)
-- **System and network:** chroot, SSH, sudo, AppArmor, systemd, DHCP, DNS, SHA-1
+- **System and network:** chroot, SSH, sudo, AppArmor, systemd, SHA-1
 
 ### Pick a layout
 
