@@ -78,9 +78,6 @@ flowchart TD
     VG --> LV2["swap"]
     VG --> LV3["home: /home"]
     VG --> LV4["bonus layout only: var, var-log, srv, tmp"]
-
-
-
 ```
 
 And the chain of events at boot, which is the reason the order of some steps below matters:
