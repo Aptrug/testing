@@ -810,8 +810,8 @@ ssh -p 2223 jdoe@localhost
 
 You should land in a shell without being asked for the account password. If you gave the key a passphrase, you are asked for that instead, which is your key's passphrase, not the account password.
 
-> [!WARNING]
-> Leave password login enabled on the VM. Don't set `PasswordAuthentication no` in `sshd_config`. Your evaluator logs in to the clone with your user password at the defense, and the clone has no copy of your private key. Also keep sudo asking for a password: key login only replaces the SSH password, and the subject's sudo rules apply on top of it.
+> [!NOTE]
+> No config tinkering needed: sshd accepts keys out of the box, so leave `/etc/ssh` alone. That also leaves password login on, which your evaluator needs at the defense.
 
 ## 9. Signature and clone
 
