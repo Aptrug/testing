@@ -530,8 +530,6 @@ grub-install --target=i386-pc /dev/sda
 update-grub
 ```
 
-Do not skip `update-grub`. It writes the config GRUB reads at boot and makes GRUB aware of the new kernel and initramfs.
-
 <details>
 <summary>🛡️ Understand it: GRUB</summary>
 
