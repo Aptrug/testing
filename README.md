@@ -9,7 +9,7 @@ Written for the Born2beRoot subject, version 5.1, and tested with VirtualBox 7.0
 
 ## Why not just use the installer?
 
-The Debian installer works fine. This guide exists because the installer hides everything you will be asked about at the defense, and because the manual way is safer than it looks.
+The Debian installer works fine. This guide exists because building the system by hand shows you how each layer fits together, and because the manual way is safer than it looks.
 
 - **No misclicks.** In the installer, a wrong menu entry or a skipped step can mean redoing the whole thing, and you may not notice until the end. Here you paste a block, and every phase ends with a command (`lsblk`, `fdisk -l`, `cat /mnt/etc/fstab`) that shows what you really got before you move on.
 - **No typos.** You never retype device names, sizes or config lines from memory. You copy them, and the variables block means each name is written exactly once.
