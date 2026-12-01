@@ -74,7 +74,7 @@ flowchart LR
 |---|---|---|---|
 | `VG` | LVM volume group name | `LVMGroup` | section 4 |
 | `LVS` | ordered list of `name:mountpoint` for every logical volume that gets a filesystem | depends on layout | section 4 |
-| `LOGIN` | your username; the hostname is `LOGIN` followed by `42` | `wil` | section 6 |
+| `LOGIN` | your username; the hostname is `LOGIN` followed by `42` | `jdoe` | section 6 |
 | `CODENAME` | Debian release name, read from the live ISO | `trixie` | section 5 |
 | `TIMEZONE` | a name from the tz database | `UTC` | section 6 |
 | `VM` | VM name, used by every `VBoxManage` call (host side) | `born2beroot` | section 2 |
@@ -387,13 +387,13 @@ arch-chroot /mnt
 **📍 Inside the chroot**
 
 ```bash
-LOGIN=wil
+LOGIN=jdoe
 TIMEZONE=UTC
 export DEBIAN_FRONTEND=noninteractive
 PS1='\[\e[01;31m\]chroot@\h\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]\$ '
 ```
 
-Replace `wil` with your own login if it differs. `DEBIAN_FRONTEND=noninteractive` stops package installs from opening dialog screens. The `PS1` line makes the prompt red and starts it with `chroot@`, so you can always tell this shell from the live one.
+Replace `jdoe` with your own login if it differs. `DEBIAN_FRONTEND=noninteractive` stops package installs from opening dialog screens. The `PS1` line makes the prompt red and starts it with `chroot@`, so you can always tell this shell from the live one.
 
 ### 6.3 Locale
 
@@ -631,8 +631,8 @@ head -n 2 /etc/os-release
 <summary>Expected output</summary>
 
 ```text
-wil42
-uid=1000(wil) gid=1001(wil) groups=1001(wil),27(sudo),1000(user42)
+jdoe42
+uid=1000(jdoe) gid=1001(jdoe) groups=1001(jdoe),27(sudo),1000(user42)
 PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
 NAME="Debian GNU/Linux"
 ```
@@ -653,10 +653,10 @@ sudo /usr/sbin/aa-status
 **📍 Host terminal**
 
 ```bash
-ssh -p 2223 wil@localhost
+ssh -p 2223 jdoe@localhost
 ```
 
-Use your own login if it is not `wil`. Accept the fingerprint, enter your user's password and you are in on port 4242 through the forward. Now confirm that root cannot log in over SSH:
+Use your own login if it is not `jdoe`. Accept the fingerprint, enter your user's password and you are in on port 4242 through the forward. Now confirm that root cannot log in over SSH:
 
 ```bash
 ssh -p 2223 root@localhost
