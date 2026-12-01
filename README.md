@@ -46,7 +46,7 @@ The Debian installer works fine. This guide exists because building the system b
 
 This guide explains why each step is there, not what every term means. Before you start, make sure you can say in a sentence what each of these is, and look up the ones you can't (the Arch Wiki and the Gentoo Wiki cover most of them well):
 
-- **Virtualization:** NAT and port forwarding, ISO and live ISO, `.vdi` disk image, full clone vs linked clone, snapshot
+- **Virtualization:** NAT and port forwarding, ISO and live ISO, `.vdi` disk image, clone vs snapshot
 - **Disks:** MBR, BIOS vs EFI, primary, extended and logical partitions, ext4, swap, UUID, mounting, `/etc/fstab`
 - **Encryption and volumes:** LUKS, LVM (physical volume, volume group, logical volume)
 - **System and network:** chroot, SSH, sudo, AppArmor, systemd, SHA-1
