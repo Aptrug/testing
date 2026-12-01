@@ -835,4 +835,4 @@ The subject wants `monitoring.sh` to broadcast to all terminals (with `wall`) at
 - **cron:** install it with `sudo apt install cron`. This is the one the subject points at ("take a look at `cron`").
 - **A systemd timer:** nothing to install, since systemd is already there. You write a `.service` that runs the script and a `.timer` that starts it at boot and every 10 minutes.
 
-Pick one and be ready to explain it at the defense. You will be asked to stop the script from running without modifying it: with cron that means stopping the cron service, with a timer it means stopping the timer unit.
+Pick one and be ready to explain it at the defense.
