@@ -135,8 +135,7 @@ VM=b2b-debian
 DISK="$DIR/$VM/$VM.vdi"
 VBoxManage createvm --name "$VM" --basefolder "$DIR" --ostype Debian_64 --default --register &&
 VBoxManage modifyvm "$VM" --memory 1024 &&
-VBoxManage modifyvm "$VM" --natpf1 "live-ssh,tcp,127.0.0.1,2222,,22" &&
-VBoxManage modifyvm "$VM" --natpf1 "installed-ssh,tcp,127.0.0.1,2223,,4242" &&
+VBoxManage modifyvm "$VM" --natpf1 "ssh,tcp,127.0.0.1,2222,,22" &&
 VBoxManage createmedium disk --filename "$DISK" --size 4096 &&
 VBoxManage storageattach "$VM" --storagectl SATA --port 0 --device 0 --type hdd --medium "$DISK" &&
 VBoxManage storageattach "$VM" --storagectl SATA --port 1 --device 0 --type dvddrive --medium "$ISO"
@@ -144,7 +143,7 @@ VBoxManage storageattach "$VM" --storagectl SATA --port 1 --device 0 --type dvdd
 
 The `&&` chain stops at the first failure. If `createvm` complains, the name is already taken by an older VM: remove it (`VBoxManage unregistervm "$VM" --delete`) or change `VM`. `--basefolder` makes VirtualBox create the VM's own folder inside `$DIR` instead of the default `~/VirtualBox VMs`, so the `.vbox` settings file, the logs and any future snapshots go to `$DIR/$VM/`, and so does the disk, since `DISK` points there. The disk is a sparse 4 GB `.vdi`, so it only takes real space on your host as the guest writes to it.
 
-The two NAT rules forward host port 2222 to the live system's SSH (22) and host port 2223 to the installed system's (4242). The ports differ because the two systems are different machines with different SSH host keys, and separate host ports keep your `known_hosts` file quiet. `127.0.0.1` keeps the forwards private to your machine.
+The NAT rule forwards host port 2222 to the guest's SSH. It points at guest port 22, where the live system's SSH listens. In 7.3 you repoint it to 4242, where the installed system's SSH listens, so 2222 is the only host port you use in this guide. `127.0.0.1` keeps the forward private to your machine.
 
 ## 3. Boot the live ISO and get SSH
 
@@ -181,7 +180,7 @@ The password is `live`.
 <details>
 <summary>Troubleshooting: "REMOTE HOST IDENTIFICATION HAS CHANGED"</summary>
 
-Every boot of the live ISO is a brand new machine with brand new SSH host keys, so your host remembers a key that no longer matches and `ssh` refuses to connect. Delete the stale entry and connect again:
+Every boot of the live ISO is a brand new machine with brand new SSH host keys, and the installed system has yet another set. If you built a system before and started over with [section 10](#10-start-over), your host still remembers the old key for port 2222 and `ssh` refuses to connect. Delete the stale entry and connect again:
 
 ```bash
 ssh-keygen -R "[localhost]:2222"
@@ -639,16 +638,20 @@ Please remove the live-medium, close the tray (if any) and press ENTER to contin
 
 Ignore the part about removing the medium, because you detach the ISO from the host in 7.3, once the VM is off. Switch to the VirtualBox window, press Enter, and wait until the VM has powered off and its window has closed before you go on to 7.3.
 
-### 7.3 Detach the ISO
+### 7.3 Detach the ISO and repoint the SSH forward
 
 **📍 Host terminal**
 
 ```bash
 VM=b2b-debian
-VBoxManage storageattach "$VM" --storagectl SATA --port 1 --device 0 --type dvddrive --medium none
+VBoxManage storageattach "$VM" --storagectl SATA --port 1 --device 0 --type dvddrive --medium none &&
+VBoxManage modifyvm "$VM" --natpf1 delete ssh &&
+VBoxManage modifyvm "$VM" --natpf1 "ssh,tcp,127.0.0.1,2222,,4242"
 ```
 
 If the ISO stays attached, the VM may boot into the live system again instead of your install.
+
+VirtualBox cannot edit a forwarding rule in place, so the second line deletes the rule created in 2.2 (the name `ssh` has to match) and the third adds it back with the same host port 2222 but pointing at guest port 4242, where the installed system's SSH listens. `modifyvm` only works while the VM is powered off, which it is at this point. If you skip this swap, `ssh -p 2222` to the installed system in 8.2 just fails to connect, because the forward still points at port 22 and nothing listens there.
 
 ## 8. First boot
 
@@ -677,19 +680,19 @@ Type the LUKS passphrase and wait until the login prompt appears. Do not log in 
 > Replace `jdoe` with your own login in the command below.
 
 ```bash
-ssh -p 2223 jdoe@localhost
+ssh -p 2222 jdoe@localhost
 ```
 
-Accept the fingerprint and enter the user password you set in 6.8. You are in on port 4242 through the forward. Stay connected for 8.3 and 8.4.
+Expect `ssh` to refuse with "REMOTE HOST IDENTIFICATION HAS CHANGED": the key your host stored in 3.3 belongs to the live ISO, not to the installed system. Run the fix from the box below, then connect again, accept the new fingerprint and enter the user password you set in 6.8. You are in on port 4242 through the forward. Stay connected for 8.3 and 8.4.
 
 <details>
 <summary>Troubleshooting: "REMOTE HOST IDENTIFICATION HAS CHANGED"</summary>
 
-You only see this if you built the system before and started over with [section 10](#10-start-over): the rebuilt system has new SSH host keys, but your host still remembers the old ones for port 2223. Delete the stale entry and connect again:
+You see this on every first connection to the installed system, because your host remembers the live ISO's key for port 2222 and the installed system has a different one. It also happens after a rebuild with [section 10](#10-start-over), for the same reason. Delete the stale entry and connect again:
 
 ```bash
-ssh-keygen -R "[localhost]:2223"
-ssh -p 2223 jdoe@localhost
+ssh-keygen -R "[localhost]:2222"
+ssh -p 2222 jdoe@localhost
 ```
 
 Replace `jdoe` with your own login again. The brackets are needed because the port is not 22, and `ssh-keygen -R` works on hashed and plain `known_hosts` files alike. The root attempt in 8.5 goes to the same host and port, so this one fix covers it too.
@@ -780,7 +783,7 @@ sda                       8:0    0    4G  0 disk
 Leave the session from 8.2 with `exit`, then try root (if `ssh` complains that the host identification has changed, use the fix from the 8.2 troubleshooting box):
 
 ```bash
-ssh -p 2223 root@localhost
+ssh -p 2222 root@localhost
 ```
 
 <details>
@@ -804,13 +807,13 @@ This is a convenience for your own work on the VM. Skip it if you don't care abo
 
 ```bash
 [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519
-ssh-copy-id -p 2223 jdoe@localhost
+ssh-copy-id -p 2222 jdoe@localhost
 ```
 
 The first line creates a key pair on your host, but only if you don't already have one (it asks for an optional passphrase, and pressing Enter twice means none). `ssh-copy-id` logs in once with the password from 6.8 and appends your public key to `~jdoe/.ssh/authorized_keys` on the VM, with the right permissions. Check that it worked:
 
 ```bash
-ssh -p 2223 jdoe@localhost
+ssh -p 2222 jdoe@localhost
 ```
 
 You should land in a shell without being asked for the account password. If you gave the key a passphrase, you are asked for that instead, which is your key's passphrase, not the account password.
@@ -832,7 +835,7 @@ Your submission includes a `signature.txt` with the SHA-1 hash of the VM's `.vdi
 First power the VM off. Log in (replace `jdoe` with your own login) and shut it down from inside, so the system unmounts its disks cleanly:
 
 ```bash
-ssh -p 2223 jdoe@localhost
+ssh -p 2222 jdoe@localhost
 sudo poweroff
 ```
 
