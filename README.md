@@ -26,6 +26,7 @@ Before you start, check on the [Debian releases page](https://www.debian.org/rel
 
 - Every phase starts with a small variables block. Variables vanish when you open a new shell, enter the chroot or reconnect over SSH, so re-paste the block whenever that happens.
 - A banner such as "📍 Live ISO, as root" tells you where a step runs.
+- If something goes wrong and you want to start over from zero, [section 10](#10-recovery-if-something-breaks) has the commands that wipe the VM and keep the ISO.
 
 ### Pick a layout
 
@@ -792,6 +793,25 @@ At the `cryptsetup open` prompt a wrong passphrase just prints an error. Run the
 ```bash
 update-initramfs -u
 ```
+
+### Start over from the very beginning
+
+If the VM is beyond saving and you want a clean slate, this deletes the VM, its disk and the evaluator clone (if you already made one). The ISO stays where it is, so you do not download it again.
+
+**📍 Host terminal**
+
+```bash
+DIR=$HOME/goinfre/born2beroot
+VM=b2b-debian
+VBoxManage controlvm "$VM" poweroff
+VBoxManage unregistervm "$VM" --delete
+VBoxManage unregistervm "${VM}-eval" --delete
+rm -rf "${DIR:?}/${VM:?}" "${DIR:?}/${VM:?}-eval"
+```
+
+The `poweroff` line fails if the VM is not running, and the `-eval` line fails if you never made a clone. Both errors are expected, so ignore them. `unregistervm --delete` removes the VM from VirtualBox together with its files, and the `rm -rf` sweeps up anything left behind, for example when `createvm` failed halfway. The `${DIR:?}` and `${VM:?}` parts make the command abort if a variable is empty, so a lost variable can never turn it into a `rm -rf` of the wrong folder. The ISO sits next to the VM folders in `$DIR` and is never touched.
+
+Then go back to [section 2.1](#21-download-the-live-iso). The download is skipped because the ISO is already there, and the rest of section 2 rebuilds the VM.
 
 </details>
 
