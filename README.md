@@ -658,11 +658,21 @@ The VM window shows a passphrase prompt:
 Please unlock disk sda5_crypt:
 ```
 
-Type the LUKS passphrase, then log in as your user with the password you set in 6.8.
+Type the LUKS passphrase and wait until the login prompt appears. Do not log in there: this is the last time you need the VirtualBox window, and everything from here on runs over SSH from your host.
 
-### 8.2 Check the system
+### 8.2 Connect over SSH
 
-**📍 Installed system, as your user**
+**📍 Host terminal**
+
+```bash
+ssh -p 2223 jdoe@localhost
+```
+
+Use your own login if it is not `jdoe`. Accept the fingerprint and enter the user password you set in 6.8. You are in on port 4242 through the forward. Stay connected for 8.3 and 8.4.
+
+### 8.3 Check the system
+
+**📍 Installed system, over SSH as your user**
 
 ```bash
 hostname
@@ -691,33 +701,9 @@ sudo /usr/sbin/aa-status
 
 `whoami` should print `root`, and the first line of `aa-status` should say that the apparmor module is loaded.
 
-### 8.3 Reach it by SSH from your host
-
-**📍 Host terminal**
-
-```bash
-ssh -p 2223 jdoe@localhost
-```
-
-Use your own login if it is not `jdoe`. Accept the fingerprint, enter your user's password and you are in on port 4242 through the forward. Now confirm that root cannot log in over SSH:
-
-```bash
-ssh -p 2223 root@localhost
-```
-
-<details>
-<summary>Expected output</summary>
-
-```text
-root@localhost's password:
-Permission denied, please try again.
-```
-
-</details>
-
 ### 8.4 Compare with the subject's lsblk
 
-**📍 Installed system, as your user**
+**📍 Installed system, over SSH as your user**
 
 ```bash
 lsblk
@@ -765,6 +751,26 @@ sda                      8:0    0    4G  0 disk
 ```
 
 `var--log` has two dashes because LVM doubles the dash in the name when it builds the device-mapper name. The subject's example shows the same.
+
+</details>
+
+### 8.5 Confirm that root cannot log in over SSH
+
+**📍 Host terminal**
+
+Leave the session from 8.2 with `exit`, then try root:
+
+```bash
+ssh -p 2223 root@localhost
+```
+
+<details>
+<summary>Expected output</summary>
+
+```text
+root@localhost's password:
+Permission denied, please try again.
+```
 
 </details>
 
