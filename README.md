@@ -128,15 +128,13 @@ VBoxManage startvm "$VM"
 
 Pick the first entry in the boot menu.
 
-### 3.2 Install SSH and set a password
+### 3.2 Install SSH
 
 **📍 Live ISO console (the VirtualBox window)**
 
 ```bash
-sudo apt update && sudo apt install -y openssh-server && sudo passwd user
+sudo apt install -y openssh-server
 ```
-
-`passwd` prompts twice. This sets the password of the live account `user`, which is what you will use to log in over SSH in 3.3.
 
 ### 3.3 Connect from your host terminal
 
@@ -145,6 +143,8 @@ sudo apt update && sudo apt install -y openssh-server && sudo passwd user
 ```bash
 ssh -p 2222 user@127.0.0.1
 ```
+
+The live image's default account is `user` with password `live`.
 
 <details>
 <summary>Troubleshooting: "REMOTE HOST IDENTIFICATION HAS CHANGED"</summary>
