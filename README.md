@@ -165,7 +165,7 @@ sudo apt install -y openssh-server
 ssh -p 2222 user@localhost
 ```
 
-The live image's default account is `user` with password `live`.
+The password is `live`.
 
 <details>
 <summary>Troubleshooting: "REMOTE HOST IDENTIFICATION HAS CHANGED"</summary>
