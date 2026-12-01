@@ -86,9 +86,6 @@ flowchart LR
 
 ### 2.1 Download the live ISO
 
-> [!WARNING]
-> Download the ISO into `~/goinfre`, not into your home directory. The image is around 2 GB, and a student home directory is limited to 5 GB, usually with less than 1 GB free, so the download would fail or fill your quota. `goinfre` is the large local scratch space meant for this kind of file. It is not backed up and may be wiped, which does not matter here because you can always download the ISO again.
-
 ```bash
 mkdir -p "$HOME/goinfre"
 URL=https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid
@@ -129,7 +126,7 @@ You type into the VirtualBox window only in 3.2 and at the disk passphrase promp
 VBoxManage startvm "$VM"
 ```
 
-Pick the first entry in the boot menu. The live image's default account is `user` with password `live`.
+Pick the first entry in the boot menu.
 
 ### 3.2 Install SSH and set a password
 
@@ -139,7 +136,7 @@ Pick the first entry in the boot menu. The live image's default account is `user
 sudo apt update && sudo apt install -y openssh-server && sudo passwd user
 ```
 
-`passwd` prompts twice. The default password is public, so set your own.
+`passwd` prompts twice. This sets the password of the live account `user`, which is what you will use to log in over SSH in 3.3.
 
 ### 3.3 Connect from your host terminal
 
