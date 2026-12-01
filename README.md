@@ -8,20 +8,13 @@ Tested with: VirtualBox 7.0 on an x86_64 host, Debian 13 (trixie), BIOS/MBR (EFI
 
 The Debian installer works fine. This guide exists because the installer hides everything you will be asked about at the defense, and because the manual way is safer than it looks.
 
-**The serious reasons**
-
 - **No misclicks.** In the installer, a wrong menu entry or a skipped step can mean redoing the whole thing, and you may not notice until the end. Here you paste a block, and every phase ends with a command (`lsblk`, `fdisk -l`, `cat /mnt/etc/fstab`) that shows what you really got before you move on.
 - **No typos.** You never retype device names, sizes or config lines from memory. You copy them, and the variables block means each name is written exactly once.
 - **The same result every time.** Same names, same sizes, same layout, on every run. If something goes wrong, [section 10](#10-start-over) wipes the VM, and the second attempt is the same pastes again, not a new round of clicking.
 - **The most minimal Debian possible.** `--variant=minbase` is the smallest set debootstrap offers: the essential packages plus what `apt` needs, nothing else. The installer starts from a bigger default set and adds its own helper packages and recommended packages on top, even when you untick every task, and you only find out later what ended up on your machine. Here every extra package is one you typed yourself, so you can explain it. Fewer packages also means less to update and less to attack.
 - **You can answer "why?"** At the defense, "I clicked Next" is not an answer, while "`crypttab` tells the initramfs what to unlock" is. Every step here comes with a short explanation, and the "Understand it" boxes go deeper.
 - **It is a real skill.** Entering a chroot from a live ISO, opening a LUKS container, activating LVM and reinstalling GRUB are exactly what you do when a server refuses to boot. You will have done it once on purpose.
-
-**The less serious reasons**
-
 - **Bragging rights.** "I installed Debian" is a Tuesday. "I built it by hand with debootstrap" ends conversations.
-- **Hardcore mode.** Arch and Gentoo users have been smug about this for years. Now you can be too, on a distro famous for being boring, which is a compliment.
-- **Zero "Next, Next, Finish".** We even borrow `arch-chroot` from Arch. No, we will not tell Debian.
 
 The price is that it takes longer than clicking through the installer. You pay it once, and the rest of this guide is built so that you do not get lost.
 
