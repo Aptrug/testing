@@ -123,7 +123,7 @@ wget -N -P "$DIR" "$URL/$ISO"
 ISO=$DIR/$ISO
 ```
 
-This fetches the current standard live image (text only, around 2 GB). `DIR` is the project folder from the note above. `mkdir -p` creates it (and `~/goinfre` if needed) and does nothing if it already exists. `-P` tells `wget` to save the file into that directory, whatever your current directory is, and `-N` skips the download if you already have an up-to-date copy there. `ISO` ends up as the absolute path of the file in `$DIR`, which is what the `VBoxManage` call in 2.2 needs.
+This fetches the current standard live image (around 2 GB). `DIR` is the project folder from the note above. `mkdir -p` creates it (and `~/goinfre` if needed) and does nothing if it already exists. `-P` tells `wget` to save the file into that directory, whatever your current directory is, and `-N` skips the download if you already have an up-to-date copy there. `ISO` ends up as the absolute path of the file in `$DIR`, which is what the `VBoxManage` call in 2.2 needs.
 
 > [!NOTE]
 > This is not the ISO most people download to install Debian. That one is the **netinst** image, which boots the Debian installer. The live image boots a ready-to-use Debian that runs from the ISO, and you work from it to build your own system by hand. Section 3 relies on it (the `user` account with the password `live`), so the netinst image will not work with this guide.
