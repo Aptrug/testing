@@ -356,7 +356,7 @@ CODENAME=$(. /etc/os-release && echo "$VERSION_CODENAME")
 debootstrap --variant=minbase "$CODENAME" /mnt http://deb.debian.org/debian
 ```
 
-The first line reads the release name (`trixie`) from the live system itself, so the installed system always matches the ISO you booted. The `. /etc/os-release` runs inside `$(...)` so its other variables do not leak into your shell. `debootstrap` then downloads and unpacks a minimal Debian into `/mnt`, which is your new root filesystem. It takes a few minutes depending on your connection. If it fails or gets interrupted, see [section 10](#10-recovery-if-something-breaks).
+The first line reads the release name (`trixie`) from the live system itself, so the installed system always matches the ISO you booted. The `. /etc/os-release` runs inside `$(...)` so its other variables do not leak into your shell. `debootstrap` then downloads and unpacks a minimal Debian into `/mnt`, which is your new root filesystem. It takes a few minutes depending on your connection. If it fails or gets interrupted, start over with [section 10](#10-recovery-if-something-breaks).
 
 <details>
 <summary>Expected last line</summary>
@@ -617,7 +617,7 @@ Type the LUKS passphrase, then log in as your user with the password you set in 
 <details>
 <summary>Troubleshooting: the unlock prompt never appears or the VM boots the live ISO</summary>
 
-If you land in the live system again, the ISO is still attached: power the VM off and repeat 7.3. If GRUB or the initramfs complains instead, the cause is almost always `crypttab` being wrong or missing when the kernel was installed. Follow the recipe in [section 10](#10-recovery-if-something-breaks).
+If you land in the live system again, the ISO is still attached: power the VM off and repeat 7.3. If GRUB or the initramfs complains instead, the cause is almost always `crypttab` being wrong or missing when the kernel was installed. Start over with [section 10](#10-recovery-if-something-breaks), and check that `/etc/crypttab` contains the line from 6.6 before you install the kernel.
 
 </details>
 
@@ -758,41 +758,6 @@ Neither VM may have a snapshot. `VBoxManage snapshot "$VM" list` should list non
 
 <details>
 <summary>If something breaks</summary>
-
-### Re-enter the chroot from a fresh live ISO
-
-1. If the ISO is detached, attach it again with the last `storageattach` line from 2.2 (re-paste the block from 2.1 first, which also restores `DIR` and `ISO` and skips the download because of `-N`, then `VM=b2b-debian`). Then redo 3.1 to 3.4: a fresh live system has forgotten `openssh-server`.
-2. Repeat the apt line from 4.3.
-3. Paste the variables block for your layout from 4.0.
-4. Open the LUKS container and activate the volume group (you type the passphrase):
-
-```bash
-cryptsetup open /dev/sda5 sda5_crypt
-vgchange -ay "$VG"
-```
-
-5. Run the mount block from 4.7 again. It is safe on a disk that already has everything on it. The order is the same: root first, `/var` before `/var/log`.
-6. Enter the chroot and re-paste the block from 6.2:
-
-```bash
-arch-chroot /mnt
-```
-
-### debootstrap died halfway
-
-Unmount everything, then redo the filesystems from 4.6 (mkfs asks for confirmation on volumes that already hold a filesystem, answer `y`), mount again with 4.7 and rerun 5.1.
-
-```bash
-umount -R /mnt
-```
-
-### You typed the wrong passphrase or cannot unlock at boot
-
-At the `cryptsetup open` prompt a wrong passphrase just prints an error. Run the command again. If the installed system will not unlock at boot, re-enter the chroot with the recipe above, check that `/etc/crypttab` contains the line from 6.6 and rebuild the initramfs:
-
-```bash
-update-initramfs -u
-```
 
 ### Start over from the very beginning
 
