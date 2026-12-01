@@ -385,13 +385,6 @@ If you ever want it explicitly, add this line inside the loop:
 (it makes the loop end with a non-zero status whenever the last entry is not /tmp, which is harmless)
 -->
 
-<details>
-<summary>🛡️ Understand it: why /boot is not encrypted</summary>
-
-GRUB and the BIOS have to read the kernel and the initramfs before anything can ask for a passphrase, so those files must sit somewhere GRUB can read without help. Encrypting `/boot` as well is possible with GRUB but needs a different setup and is easy to get wrong. The cost of leaving it open is that someone with physical access could tamper with the kernel or the initramfs. The data stays unreadable, and for this project that is the accepted trade-off. `/boot` also sits outside LVM, which is the usual recommendation for a GRUB setup with LVM root.
-
-</details>
-
 Check with `lsblk`: every logical volume should be mounted under `/mnt`, and swap should show as `[SWAP]`.
 
 ## 5. Install the base system
@@ -503,15 +496,6 @@ apt -y install cryptsetup-initramfs lvm2
 ```bash
 echo "sda5_crypt LABEL=cryptroot none luks,initramfs" > /etc/crypttab
 ```
-
-<details>
-<summary>🛡️ Understand it: initramfs and crypttab</summary>
-
-At boot the kernel has to mount a root filesystem that sits inside an encrypted container, and it cannot do that alone. So GRUB loads a small filesystem image, the initramfs, into RAM next to the kernel. It carries `cryptsetup` and the LVM tools, asks for your passphrase, opens the container and activates the volume group, and only then does the real root get mounted.
-
-`/etc/crypttab` tells the initramfs what to unlock. The line has four fields: the mapping name (`sda5_crypt`), the device to find (`LABEL=cryptroot`, the label we set when formatting), a key file (`none` means ask for a passphrase) and options (`luks` for the format, `initramfs` to include it in the early boot image). Debian builds the image with initramfs-tools and the `cryptsetup-initramfs` package, where Arch uses mkinitcpio hooks.
-
-</details>
 
 ### 6.7 SSH on port 4242
 
