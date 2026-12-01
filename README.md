@@ -812,4 +812,6 @@ Then go back to [section 2.1](#21-download-the-live-iso). The download is skippe
 > [!IMPORTANT]
 > The subject requires you to change all passwords on the machine once the password policy is in place, root included. The ones you set in 6.8 are placeholders.
 
-The minimal system ships without `man`. Install it with `sudo apt install man-db` when you need the manuals.
+The minimal system ships without a text editor, and you need one to edit the config files for the password policy and the sudo rules. Install one with `sudo apt install nano`, or `vim` if you prefer it.
+
+It also ships without `man`. Install it with `sudo apt install man-db` when you need the manuals.
