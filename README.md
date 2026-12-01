@@ -26,7 +26,7 @@ The price is that it takes longer than clicking through the installer. You pay i
 4. [Partition, encrypt and mount](#4-partition-encrypt-and-mount)
 5. [Install the base system](#5-install-the-base-system)
 6. [Configure the system in the chroot](#6-configure-the-system-in-the-chroot)
-7. [Tear down and detach the ISO](#7-tear-down-and-detach-the-iso)
+7. [Shut down and detach the ISO](#7-shut-down-and-detach-the-iso)
 8. [First boot](#8-first-boot)
 9. [Signature and clone](#9-signature-and-clone)
 10. [Start over](#10-start-over)
@@ -560,7 +560,7 @@ exit
 
 The red prompt disappears and you are back in the live shell.
 
-## 7. Tear down and detach the ISO
+## 7. Shut down and detach the ISO
 
 **📍 Live ISO, as root**
 
