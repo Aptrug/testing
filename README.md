@@ -823,16 +823,15 @@ Then go back to [section 2.1](#21-download-the-live-iso). The download is skippe
 
 ## 11. What's next
 
+The installed system is deliberately bare. Install what you will need for the rest of the subject:
+
+- **A text editor:** you need one to edit the config files for the password policy and the sudo rules. Install it with `sudo apt install nano`, or `vim` if you prefer it.
+- **`man`:** install it with `sudo apt install man-db` when you need the manuals.
+- **A scheduler for `monitoring.sh`:** the subject wants it to broadcast to all terminals (with `wall`) at startup and then every 10 minutes, and nothing on the minimal system runs it for you. Pick one of two options:
+  - **cron:** install it with `sudo apt install cron`. This is the one the subject points at ("take a look at `cron`").
+  - **A systemd timer:** nothing to install, since systemd is already there. You write a `.service` that runs the script and a `.timer` that starts it at boot and every 10 minutes.
+
+Whichever you pick, be ready to explain it at the defense. You will be asked to stop the script from running without modifying it: with cron that means stopping the cron service, with a timer it means stopping the timer unit.
+
 > [!IMPORTANT]
-> The subject requires you to change all passwords on the machine once the password policy is in place, root included. The ones you set in 6.8 are placeholders.
-
-The minimal system ships without a text editor, and you need one to edit the config files for the password policy and the sudo rules. Install one with `sudo apt install nano`, or `vim` if you prefer it.
-
-It also ships without `man`. Install it with `sudo apt install man-db` when you need the manuals.
-
-The subject wants `monitoring.sh` to broadcast to all terminals (with `wall`) at startup and then every 10 minutes, so something has to schedule it, and the minimal system has no scheduler for that yet. You have two options:
-
-- **cron:** install it with `sudo apt install cron`. This is the one the subject points at ("take a look at `cron`").
-- **A systemd timer:** nothing to install, since systemd is already there. You write a `.service` that runs the script and a `.timer` that starts it at boot and every 10 minutes.
-
-Pick one and be ready to explain it at the defense. You will be asked to stop the script from running without modifying it: with cron that means stopping the cron service, with a timer it means stopping the timer unit.
+> Once the password policy is in place, the subject requires you to change all passwords on the machine, root included. The ones you set in 6.8 are placeholders.
