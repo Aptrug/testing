@@ -17,7 +17,7 @@ Before you start, check on the [Debian releases page](https://www.debian.org/rel
 7. [Tear down and detach the ISO](#7-tear-down-and-detach-the-iso)
 8. [First boot](#8-first-boot)
 9. [Signature and clone](#9-signature-and-clone)
-10. [Recovery: if something breaks](#10-recovery-if-something-breaks)
+10. [Start over](#10-start-over)
 11. [What's next](#11-whats-next)
 
 ## 1. Before you start
@@ -26,7 +26,7 @@ Before you start, check on the [Debian releases page](https://www.debian.org/rel
 
 - Every phase starts with a small variables block. Variables vanish when you open a new shell, enter the chroot or reconnect over SSH, so re-paste the block whenever that happens.
 - A banner such as "📍 Live ISO, as root" tells you where a step runs.
-- If something goes wrong and you want to start over from zero, [section 10](#10-recovery-if-something-breaks) has the commands that wipe the VM and keep the ISO.
+- If something goes wrong and you want to start over from zero, [section 10](#10-start-over) has the commands that wipe the VM and keep the ISO.
 
 ### Pick a layout
 
@@ -356,7 +356,7 @@ CODENAME=$(. /etc/os-release && echo "$VERSION_CODENAME")
 debootstrap --variant=minbase "$CODENAME" /mnt http://deb.debian.org/debian
 ```
 
-The first line reads the release name (`trixie`) from the live system itself, so the installed system always matches the ISO you booted. The `. /etc/os-release` runs inside `$(...)` so its other variables do not leak into your shell. `debootstrap` then downloads and unpacks a minimal Debian into `/mnt`, which is your new root filesystem. It takes a few minutes depending on your connection. If it fails or gets interrupted, start over with [section 10](#10-recovery-if-something-breaks).
+The first line reads the release name (`trixie`) from the live system itself, so the installed system always matches the ISO you booted. The `. /etc/os-release` runs inside `$(...)` so its other variables do not leak into your shell. `debootstrap` then downloads and unpacks a minimal Debian into `/mnt`, which is your new root filesystem. It takes a few minutes depending on your connection. If it fails or gets interrupted, start over with [section 10](#10-start-over).
 
 <details>
 <summary>Expected last line</summary>
@@ -617,7 +617,7 @@ Type the LUKS passphrase, then log in as your user with the password you set in 
 <details>
 <summary>Troubleshooting: the unlock prompt never appears or the VM boots the live ISO</summary>
 
-If you land in the live system again, the ISO is still attached: power the VM off and repeat 7.3. If GRUB or the initramfs complains instead, the cause is almost always `crypttab` being wrong or missing when the kernel was installed. Start over with [section 10](#10-recovery-if-something-breaks), and check that `/etc/crypttab` contains the line from 6.6 before you install the kernel.
+If you land in the live system again, the ISO is still attached: power the VM off and repeat 7.3. If GRUB or the initramfs complains instead, the cause is almost always `crypttab` being wrong or missing when the kernel was installed. Start over with [section 10](#10-start-over), and check that `/etc/crypttab` contains the line from 6.6 before you install the kernel.
 
 </details>
 
@@ -754,12 +754,10 @@ VBoxManage clonevm "$VM" --name "${VM}-eval" --basefolder "$DIR" --register
 
 Neither VM may have a snapshot. `VBoxManage snapshot "$VM" list` should list none.
 
-## 10. Recovery: if something breaks
+## 10. Start over
 
 <details>
-<summary>If something breaks</summary>
-
-### Start over from the very beginning
+<summary>Wipe the VM and start from zero</summary>
 
 If the VM is beyond saving and you want a clean slate, this deletes the VM, its disk and the evaluator clone (if you already made one). The ISO stays where it is, so you do not download it again.
 
