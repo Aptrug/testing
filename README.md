@@ -413,7 +413,6 @@ The `sed` command removes the leading `# ` from the `en_US.UTF-8 UTF-8` line in 
 ### 6.4 Timezone
 
 ```bash
-echo "$TIMEZONE" > /etc/timezone
 ln -sf "/usr/share/zoneinfo/$TIMEZONE" /etc/localtime
 ```
 
