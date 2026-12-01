@@ -167,6 +167,9 @@ Pick the first entry in the boot menu.
 sudo apt install -y openssh-server
 ```
 
+> [!NOTE]
+> This is the only command you run in the VirtualBox window. The VM window can't take pasted text, so from here on you work over SSH from your host terminal, where you can paste every block in the rest of the guide.
+
 ### 3.3 Connect from your host terminal
 
 **📍 Host terminal**
