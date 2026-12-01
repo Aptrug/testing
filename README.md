@@ -42,6 +42,17 @@ The Debian installer works fine. This guide exists because the installer hides e
 - A banner such as "📍 Live ISO, as root" tells you where a step runs.
 - If something goes wrong and you want to start over from zero, [section 10](#10-start-over) has the commands that wipe the VM and keep the ISO.
 
+### Terms you should know
+
+This guide explains why each step is there, not what every term means. Before you start, make sure you can say in a sentence what each of these is, and look up the ones you can't (the Arch Wiki and the Debian Wiki cover most of them well):
+
+- **Virtualization:** NAT and port forwarding, ISO and live ISO, `.vdi` disk image, full clone vs linked clone, snapshot
+- **Disks:** MBR, BIOS vs EFI, primary, extended and logical partitions, ext4, swap, UUID, mounting, `/etc/fstab`
+- **Encryption and volumes:** LUKS, LVM (physical volume, volume group, logical volume)
+- **System and network:** chroot, SSH, sudo, AppArmor, systemd, DHCP, DNS, SHA-1
+
+GRUB, initramfs and `crypttab` are left off the list because the "Understand it" boxes cover them.
+
 ### Pick a layout
 
 You build one of two layouts. Pick now, because it decides a few lines in section 4.
