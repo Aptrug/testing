@@ -194,7 +194,8 @@ sudo -i
 
 ### 4.0 Set the variables
 
-Open the section for the layout you picked in section 1 and paste only that block. The other one is not a follow-up step, it is the alternative.
+> [!IMPORTANT]
+> This step is required, even though both blocks below are collapsed. Expand the one for the layout you picked in section 1 and paste that block, and only that one: the other is the alternative, not a follow-up.
 
 <details>
 <summary>Mandatory layout</summary>
@@ -299,7 +300,8 @@ vgcreate turns the decrypted device into an LVM physical volume on the way. Now 
 
 These sizes are small on purpose, to keep the VM light. `root` takes whatever is left, so a bigger disk simply means a bigger root.
 
-Open the section for your layout and run only that block. Running both would fail on the second `swap`, because the volume already exists.
+> [!IMPORTANT]
+> This step is required, even though both blocks below are collapsed: this is where the logical volumes get created. Expand the one for your layout and run that block, and only that one. Running both would fail on the second `swap`, because the volume already exists.
 
 <details>
 <summary>Mandatory layout</summary>
@@ -710,6 +712,9 @@ lsblk
 ```
 
 Compare yours with the block for your layout. Disk sizes and the exact numbers will differ a little, and the minor numbers and the order of the logical volumes can differ too. Names, types and mount points should match, and they should match the structure of the examples in the subject.
+
+> [!NOTE]
+> Don't skip this check because the expected outputs are collapsed. Expand the one for your layout and compare; ignore the other.
 
 <details>
 <summary>Expected lsblk, mandatory layout (4 GB disk)</summary>
