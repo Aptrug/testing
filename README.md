@@ -181,13 +181,14 @@ The password is `live`.
 <details>
 <summary>Troubleshooting: "REMOTE HOST IDENTIFICATION HAS CHANGED"</summary>
 
-Every boot of the live ISO is a brand new machine with brand new SSH host keys, so your host remembers a key that no longer matches and `ssh` refuses to connect. Connect with these options instead:
+Every boot of the live ISO is a brand new machine with brand new SSH host keys, so your host remembers a key that no longer matches and `ssh` refuses to connect. Delete the stale entry and connect again:
 
 ```bash
-ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 user@localhost
+ssh-keygen -R "[localhost]:2222"
+ssh -p 2222 user@localhost
 ```
 
-The two `-o` options make SSH skip the host key check and keep it out of your `known_hosts` file. That is safe here because the connection never leaves your machine, but do not use these options for real remote servers.
+SSH stores entries for non-default ports as `[host]:port`, which is why the brackets are needed. `ssh-keygen -R` removes every stored key for that host and port, even when your `known_hosts` file is hashed (the default on many systems, where hostnames are stored as unreadable hashes and a `sed` or `grep` on the name would find nothing). It keeps a backup of the old file in `~/.ssh/known_hosts.old`.
 
 </details>
 
@@ -676,6 +677,20 @@ ssh -p 2223 jdoe@localhost
 
 Accept the fingerprint and enter the user password you set in 6.8. You are in on port 4242 through the forward. Stay connected for 8.3 and 8.4.
 
+<details>
+<summary>Troubleshooting: "REMOTE HOST IDENTIFICATION HAS CHANGED"</summary>
+
+You only see this if you built the system before and started over with [section 10](#10-start-over): the rebuilt system has new SSH host keys, but your host still remembers the old ones for port 2223. Delete the stale entry and connect again:
+
+```bash
+ssh-keygen -R "[localhost]:2223"
+ssh -p 2223 jdoe@localhost
+```
+
+Replace `jdoe` with your own login again. The brackets are needed because the port is not 22, and `ssh-keygen -R` works on hashed and plain `known_hosts` files alike. The root attempt in 8.5 goes to the same host and port, so this one fix covers it too.
+
+</details>
+
 ### 8.3 Check the system
 
 **📍 Installed system, over SSH as your user**
@@ -757,7 +772,7 @@ sda                       8:0    0    4G  0 disk
 
 **📍 Host terminal**
 
-Leave the session from 8.2 with `exit`, then try root:
+Leave the session from 8.2 with `exit`, then try root (if `ssh` complains that the host identification has changed, use the fix from the 8.2 troubleshooting box):
 
 ```bash
 ssh -p 2223 root@localhost
