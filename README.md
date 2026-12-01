@@ -830,32 +830,8 @@ Your submission includes a `signature.txt` with the SHA-1 hash of the VM's `.vdi
 >
 > The evaluator must work on a clone, never on the original. Once the evaluation is over, delete the clone together with its files, so that only the original remains.
 
-**📍 Host terminal, then the installed system over SSH**
-
-First power the VM off. Log in (replace `jdoe` with your own login) and shut it down from inside, so the system unmounts its disks cleanly:
-
-```bash
-ssh -p 2222 jdoe@localhost
-sudo poweroff
-```
-
-sudo asks for your user password, and the SSH session ends as the VM goes down. Then check from the host that it is really off:
-
-```bash
-VM=b2b-debian
-VBoxManage showvminfo "$VM" --machinereadable | grep '^VMState='
-```
-
-<details>
-<summary>Expected output</summary>
-
-```text
-VMState="poweroff"
-```
-
-</details>
-
-If it still says `running`, wait a few seconds and run the check again. Do not hash the disk until it says `poweroff`.
+> [!WARNING]
+> Before you hash anything, make sure the VM is really, really **OFF**. Not paused, not saving its state, not "about to shut down": fully powered off, with its window closed. Check it twice. If you are not sure, it is not off yet.
 
 **📍 Host terminal**
 
