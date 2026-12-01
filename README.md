@@ -533,7 +533,7 @@ passwd "$LOGIN"
 These are placeholders until the password policy is in place (see section 11).
 
 > [!TIP]
-> Don't think too hard about these. Pick something simple and short, because the subject makes you change every password once the password policy is in place, so these won't stay. Just remember them until then.
+> Don't think too hard about these two. Pick something simple and short, because the subject makes you change both the root password and your user's password once the password policy is in place, so they won't stay. Just remember them until then.
 
 ### 6.9 sudo
 
