@@ -781,7 +781,7 @@ Your submission includes a `signature.txt` with the SHA-1 hash of the VM's `.vdi
 > [!CAUTION]
 > Hash the `.vdi` only with the VM powered off, and never boot the original VM after that. Any boot writes to the disk, the hash changes, and a signature that does not match gives grade 0.
 >
-> The evaluator must work on a clone, and never on a linked one. According to the [VirtualBox manual](https://docs.oracle.com/en/virtualization/virtualbox/7.0/user/Introduction.html#clone), a linked clone made from the current state of a VM creates a new snapshot, and a detected snapshot gives grade 0. Tell your evaluator this before they start.
+> The evaluator must work on a clone, and never on a linked one.
 
 **📍 Host terminal**
 
