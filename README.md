@@ -795,7 +795,7 @@ ssh -p 2222 jdoe@localhost
 You should land in a shell without being asked for the account password. If you gave the key a passphrase, you are asked for that instead, which is your key's passphrase, not the account password.
 
 > [!NOTE]
-> No config tinkering needed: sshd accepts keys out of the box, so leave `/etc/ssh` alone. That also leaves password login on, which your evaluator needs at the defense.
+> No config tinkering needed in `/etc/ssh`: sshd accepts keys out of the box.
 
 ## 9. Signature and clone
 
