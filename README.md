@@ -1,5 +1,6 @@
 # Encrypted LVM Debian 13 from scratch with debootstrap in VirtualBox
 
+
 A step-by-step guide to building a minimal Debian 13 (trixie) server by hand: LUKS encryption, LVM inside it, an unencrypted `/boot`, GRUB on a BIOS/MBR disk, SSH on port 4242 and a sudo user. We skip the Debian installer on purpose. Doing it manually takes longer, and it is the only way to have a real answer when someone asks what each piece does.
 
 Tested with: VirtualBox 7.0 on an x86_64 host, Debian 13 (trixie), BIOS/MBR (EFI off). UTM and ARM hosts are out of scope.
