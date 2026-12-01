@@ -557,13 +557,6 @@ grub-install --target=i386-pc /dev/sda
 update-grub
 ```
 
-<details>
-<summary>🛡️ Understand it: GRUB</summary>
-
-On a BIOS/MBR disk, `grub-install` puts GRUB's core image in the gap before the first partition, the space our 2048-sector offset left free. At boot the BIOS runs that image, which finds `/boot` on `sda1` and reads `grub.cfg` from there. The config lists the kernel and initramfs to load. `update-grub` regenerates `grub.cfg` from what is installed in `/boot`.
-
-</details>
-
 ### 6.11 Network
 
 ```bash
