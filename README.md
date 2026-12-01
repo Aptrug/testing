@@ -92,14 +92,18 @@ flowchart LR
 
 ### 2.1 Download the live ISO
 
+> [!WARNING]
+> Download the ISO into `~/goinfre`, not into your home directory. The image is around 2 GB, and a student home directory is limited to 5 GB, usually with less than 1 GB free, so the download would fail or fill your quota. `goinfre` is the large local scratch space meant for this kind of file. It is not backed up and may be wiped, which does not matter here because you can always download the ISO again.
+
 ```bash
+mkdir -p "$HOME/goinfre"
 URL=https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid
 ISO=$(curl -sL "$URL/" | grep -o 'debian-live-[0-9.]\+-amd64-standard\.iso' | head -1)
-wget -N "$URL/$ISO"
-ISO=$PWD/$ISO
+wget -N -P "$HOME/goinfre" "$URL/$ISO"
+ISO=$HOME/goinfre/$ISO
 ```
 
-This fetches the current standard live image (text only, around 2 GB).
+This fetches the current standard live image (text only, around 2 GB). `mkdir -p` creates `~/goinfre` if it does not exist and does nothing if it does. `-P` tells `wget` to save the file into that directory, whatever your current directory is, and `-N` skips the download if you already have an up-to-date copy there. `ISO` ends up as the absolute path of the file in `~/goinfre`, which is what the `VBoxManage` call in 2.2 needs.
 
 ### 2.2 Create the VM
 
