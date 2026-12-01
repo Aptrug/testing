@@ -106,7 +106,7 @@ flowchart LR
 | `VG` | LVM volume group name | `LVMGroup` | section 4 |
 | `LVS` | ordered list of `name:mountpoint` for every logical volume that gets a filesystem | depends on layout | section 4 |
 | `LOGIN` | your username; the hostname is `LOGIN` followed by `42` | `jdoe` | section 6 |
-| `CODENAME` | Debian release name, read from the live ISO | `trixie` | section 5 |
+| `CODENAME` | Debian release name, read from the live ISO | `trixie` | sections 5 and 6 |
 | `TIMEZONE` | a name from the tz database | `Africa/Casablanca` | section 6 |
 | `DIR` | the one host folder that holds everything VirtualBox-related: ISO, VM config, disk, clone (host side) | `$HOME/goinfre/born2beroot` | section 2 |
 | `VM` | VM name, used by every `VBoxManage` call (host side) | `b2b-debian` | section 2 |
@@ -452,7 +452,24 @@ PS1='\[\e[01;31m\]chroot@\h\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]\$ '
 
 `DEBIAN_FRONTEND=noninteractive` stops package installs from opening dialog screens. The `PS1` line makes the prompt red and starts it with `chroot@`, so you can always tell this shell from the live one.
 
-### 6.3 Locale
+### 6.3 Package sources
+
+**📍 Inside the chroot**
+
+`debootstrap` only configures the main suite, so `/etc/apt/sources.list` holds a single line right now. The Debian installer would also add the `updates` and `security` suites. Without them, this system would never receive security fixes, so add them before installing anything else:
+
+```bash
+CODENAME=$(. /etc/os-release && echo "$VERSION_CODENAME")
+cat >> /etc/apt/sources.list <<EOF
+deb http://deb.debian.org/debian ${CODENAME}-updates main
+deb http://security.debian.org/debian-security ${CODENAME}-security main
+EOF
+apt update
+```
+
+`CODENAME` is read again because the chroot is a new shell, and the variable from section 5 did not come along. The heredoc delimiter is not quoted, on purpose, so the shell fills in `${CODENAME}`. `apt update` refreshes the package lists, so everything installed from here on, the kernel included, comes from the updated suites. Check with `cat /etc/apt/sources.list`: it should now list three lines.
+
+### 6.4 Locale
 
 **📍 Inside the chroot**
 
@@ -467,13 +484,13 @@ locale-gen
 
 The `sed` command removes the leading `# ` from the `en_US.UTF-8 UTF-8` line in `/etc/locale.gen`, and `locale-gen` then builds that locale.
 
-### 6.4 Timezone
+### 6.5 Timezone
 
 ```bash
 ln -sf "/usr/share/zoneinfo/$TIMEZONE" /etc/localtime
 ```
 
-### 6.5 Hostname
+### 6.6 Hostname
 
 ```bash
 echo "${LOGIN}42" > /etc/hostname
@@ -490,7 +507,7 @@ EOF
 
 This heredoc delimiter is not quoted, unlike the later ones, on purpose: it lets the shell fill in `${LOGIN}`.
 
-### 6.6 Disk unlock configuration
+### 6.7 Disk unlock configuration
 
 **📍 Inside the chroot**
 
@@ -504,7 +521,7 @@ apt -y install cryptsetup-initramfs lvm2
 echo "sda5_crypt LABEL=cryptroot none luks,initramfs" > /etc/crypttab
 ```
 
-### 6.7 SSH on port 4242
+### 6.8 SSH on port 4242
 
 ```bash
 apt -y install openssh-server
@@ -520,7 +537,7 @@ systemctl enable ssh
 
 The subject requires port 4242 and no SSH login as root. The drop-in file in `sshd_config.d` overrides the defaults without touching the main config.
 
-### 6.8 Users and passwords
+### 6.9 Users and passwords
 
 ```bash
 groupadd user42
@@ -542,7 +559,7 @@ These are placeholders until the password policy is in place (see section 11).
 > [!TIP]
 > Don't think too hard about these two. Pick something simple and short, because the subject makes you change both the root password and your user's password once the password policy is in place, so they won't stay. Just remember them until then.
 
-### 6.9 sudo
+### 6.10 sudo
 
 ```bash
 apt -y install sudo
@@ -550,21 +567,21 @@ apt -y install sudo
 
 Your user is already in the `sudo` group, which is enough for sudo to work. Hardening its rules comes later.
 
-### 6.10 Kernel and bootloader
+### 6.11 Kernel and bootloader
 
 ```bash
 apt -y install grub-pc
 apt -y install linux-image-amd64
 ```
 
-Installing the kernel generates the initramfs using the `crypttab` from 6.6, and it also brings AppArmor along, which the subject wants running at boot. Then install GRUB to the disk and generate its config:
+Installing the kernel generates the initramfs using the `crypttab` from 6.7, and it also brings AppArmor along, which the subject wants running at boot. Then install GRUB to the disk and generate its config:
 
 ```bash
 grub-install --target=i386-pc /dev/sda
 update-grub
 ```
 
-### 6.11 Network
+### 6.12 Network
 
 ```bash
 cat > /etc/systemd/network/20-wired.network <<'EOF'
@@ -579,7 +596,7 @@ systemctl enable systemd-networkd
 
 systemd-networkd will request an address by DHCP on any wired interface whose name starts with `en`, which covers the NIC VirtualBox gives you. VirtualBox's NAT hands out 10.0.2.15.
 
-### 6.12 Leave the chroot
+### 6.13 Leave the chroot
 
 ```bash
 exit
@@ -665,7 +682,7 @@ Type the LUKS passphrase and wait until the login prompt appears. Do not log in 
 ssh -p 2222 jdoe@localhost
 ```
 
-Expect `ssh` to refuse with "REMOTE HOST IDENTIFICATION HAS CHANGED": the key your host stored in 3.3 belongs to the live ISO, not to the installed system. Run the fix from the box below, then connect again, accept the new fingerprint and enter the user password you set in 6.8. You are in on port 4242 through the forward. Stay connected for 8.3 and 8.4.
+Expect `ssh` to refuse with "REMOTE HOST IDENTIFICATION HAS CHANGED": the key your host stored in 3.3 belongs to the live ISO, not to the installed system. Run the fix from the box below, then connect again, accept the new fingerprint and enter the user password you set in 6.9. You are in on port 4242 through the forward. Stay connected for 8.3 and 8.4.
 
 <details>
 <summary>Troubleshooting: "REMOTE HOST IDENTIFICATION HAS CHANGED"</summary>
@@ -792,7 +809,7 @@ This is a convenience for your own work on the VM. Skip it if you don't care abo
 ssh-copy-id -p 2222 jdoe@localhost
 ```
 
-The first line creates a key pair on your host, but only if you don't already have one (it asks for an optional passphrase, and pressing Enter twice means none). `ssh-copy-id` logs in once with the password from 6.8 and appends your public key to `~jdoe/.ssh/authorized_keys` on the VM, with the right permissions. Check that it worked:
+The first line creates a key pair on your host, but only if you don't already have one (it asks for an optional passphrase, and pressing Enter twice means none). `ssh-copy-id` logs in once with the password from 6.9 and appends your public key to `~jdoe/.ssh/authorized_keys` on the VM, with the right permissions. Check that it worked:
 
 ```bash
 ssh -p 2222 jdoe@localhost
@@ -866,7 +883,7 @@ The installed system is deliberately bare. Install what you will need for the re
 Whichever you pick, be ready to explain it at the defense.
 
 > [!IMPORTANT]
-> Once the password policy is in place, the subject requires you to change all passwords on the machine, root included. The ones you set in 6.8 are placeholders.
+> Once the password policy is in place, the subject requires you to change all passwords on the machine, root included. The ones you set in 6.9 are placeholders.
 
 ---
 
