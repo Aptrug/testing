@@ -368,7 +368,6 @@ for entry in "${LVS[@]}"; do
   mp=${entry#*:}
   mkdir -p "/mnt$mp"
   mount "/dev/$VG/$lv" "/mnt$mp"
-  [ "$mp" = /tmp ] && chmod 1777 "/mnt$mp"
 done
 mkdir -p /mnt/boot
 mount /dev/sda1 /mnt/boot
