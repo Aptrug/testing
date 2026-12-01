@@ -807,7 +807,7 @@ Neither VM may have a snapshot. `VBoxManage snapshot "$VM" list` should list non
 <details>
 <summary>Wipe the VM and start from zero</summary>
 
-If the VM is beyond saving and you want a clean slate, this deletes the VM, its disk and the evaluator clone (if you already made one). The ISO stays where it is, so you do not download it again.
+If something went wrong and the VM is beyond saving and you want a clean slate, this deletes the VM, its disk and the evaluator clone (if you already made one). The ISO stays where it is, so you do not download it again.
 
 **📍 Host terminal**
 
