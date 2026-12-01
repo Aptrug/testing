@@ -701,15 +701,6 @@ NAME="Debian GNU/Linux"
 
 </details>
 
-Check that sudo works and AppArmor is loaded:
-
-```bash
-sudo whoami
-sudo /usr/sbin/aa-status
-```
-
-`whoami` should print `root`, and the first line of `aa-status` should say that the apparmor module is loaded.
-
 ### 8.4 Compare with the subject's lsblk
 
 **📍 Installed system, over SSH as your user**
