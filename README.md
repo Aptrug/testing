@@ -9,13 +9,52 @@ Before you start, check on the [Debian releases page](https://www.debian.org/rel
 ## Contents
 
 1. [Before you start](#1-before-you-start)
+   - [How this guide works](#how-this-guide-works)
+   - [Pick a layout](#pick-a-layout)
+   - [What we are building](#what-we-are-building)
+   - [Variables used in this guide](#variables-used-in-this-guide)
 2. [Download the ISO and create the VM](#2-download-the-iso-and-create-the-vm)
+   - [2.1 Download the live ISO](#21-download-the-live-iso)
+   - [2.2 Create the VM](#22-create-the-vm)
 3. [Boot the live ISO and get SSH](#3-boot-the-live-iso-and-get-ssh)
+   - [3.1 Boot the live ISO](#31-boot-the-live-iso)
+   - [3.2 Install SSH](#32-install-ssh)
+   - [3.3 Connect from your host terminal](#33-connect-from-your-host-terminal)
+   - [3.4 Become root](#34-become-root)
 4. [Partition, encrypt and mount](#4-partition-encrypt-and-mount)
+   - [4.0 Set the variables](#40-set-the-variables)
+   - [4.1 Look at the disk](#41-look-at-the-disk)
+   - [4.2 Partition the disk with fdisk](#42-partition-the-disk-with-fdisk)
+   - [4.3 Install the tools](#43-install-the-tools)
+   - [4.4 Create and open the LUKS container](#44-create-and-open-the-luks-container)
+   - [4.5 Create the volume group and the logical volumes](#45-create-the-volume-group-and-the-logical-volumes)
+   - [4.6 Create the filesystems and swap](#46-create-the-filesystems-and-swap)
+   - [4.7 Mount everything](#47-mount-everything)
 5. [Install the base system](#5-install-the-base-system)
+   - [5.1 Run debootstrap](#51-run-debootstrap)
+   - [5.2 Generate the fstab](#52-generate-the-fstab)
 6. [Configure the system in the chroot](#6-configure-the-system-in-the-chroot)
+   - [6.1 Enter the chroot](#61-enter-the-chroot)
+   - [6.2 Set the variables and the red prompt](#62-set-the-variables-and-the-red-prompt)
+   - [6.3 Locale](#63-locale)
+   - [6.4 Timezone](#64-timezone)
+   - [6.5 Hostname](#65-hostname)
+   - [6.6 Disk unlock configuration](#66-disk-unlock-configuration)
+   - [6.7 SSH on port 4242](#67-ssh-on-port-4242)
+   - [6.8 Users and passwords](#68-users-and-passwords)
+   - [6.9 sudo](#69-sudo)
+   - [6.10 Kernel and bootloader](#610-kernel-and-bootloader)
+   - [6.11 Network](#611-network)
+   - [6.12 Leave the chroot](#612-leave-the-chroot)
 7. [Tear down and detach the ISO](#7-tear-down-and-detach-the-iso)
+   - [7.1 Give the installed system a DNS server](#71-give-the-installed-system-a-dns-server)
+   - [7.2 Unmount and close, in this order](#72-unmount-and-close-in-this-order)
+   - [7.3 Detach the ISO](#73-detach-the-iso)
 8. [First boot](#8-first-boot)
+   - [8.1 Start the VM and unlock the disk](#81-start-the-vm-and-unlock-the-disk)
+   - [8.2 Check the system](#82-check-the-system)
+   - [8.3 Reach it by SSH from your host](#83-reach-it-by-ssh-from-your-host)
+   - [8.4 Compare with the subject's lsblk](#84-compare-with-the-subjects-lsblk)
 9. [Signature and clone](#9-signature-and-clone)
 10. [Recovery: if something breaks](#10-recovery-if-something-breaks)
 11. [What's next](#11-whats-next)
@@ -29,7 +68,7 @@ Before you start, check on the [Debian releases page](https://www.debian.org/rel
 
 ### Pick a layout
 
-You build one of two layouts. Pick now, because it decides a few lines in section 4.
+You build one of two layouts. Pick now, because it decides a few lines in [section 4](#4-partition-encrypt-and-mount).
 
 | | Mandatory layout | Bonus layout |
 |---|---|---|
@@ -72,14 +111,14 @@ flowchart LR
 
 | Variable | Meaning | Default | Set in |
 |---|---|---|---|
-| `VG` | LVM volume group name | `LVMGroup` | section 4 |
-| `LVS` | ordered list of `name:mountpoint` for every logical volume that gets a filesystem | depends on layout | section 4 |
-| `LOGIN` | your username; the hostname is `LOGIN` followed by `42` | `jdoe` | section 6 |
-| `CODENAME` | Debian release name, read from the live ISO | `trixie` | section 5 |
-| `TIMEZONE` | a name from the tz database | `Africa/Casablanca` | section 6 |
-| `VM` | VM name, used by every `VBoxManage` call (host side) | `born2beroot` | section 2 |
-| `ISO` | absolute path of the live ISO (host side) | the downloaded file | section 2 |
-| `DISK` | path of the VM's `.vdi` (host side) | `$HOME/VirtualBox VMs/$VM/$VM.vdi` | section 2 |
+| `VG` | LVM volume group name | `LVMGroup` | [section 4](#4-partition-encrypt-and-mount) |
+| `LVS` | ordered list of `name:mountpoint` for every logical volume that gets a filesystem | depends on layout | [section 4](#4-partition-encrypt-and-mount) |
+| `LOGIN` | your username; the hostname is `LOGIN` followed by `42` | `jdoe` | [section 6](#6-configure-the-system-in-the-chroot) |
+| `CODENAME` | Debian release name, read from the live ISO | `trixie` | [section 5](#5-install-the-base-system) |
+| `TIMEZONE` | a name from the tz database | `Africa/Casablanca` | [section 6](#6-configure-the-system-in-the-chroot) |
+| `VM` | VM name, used by every `VBoxManage` call (host side) | `born2beroot` | [section 2](#2-download-the-iso-and-create-the-vm) |
+| `ISO` | absolute path of the live ISO (host side) | the downloaded file | [section 2](#2-download-the-iso-and-create-the-vm) |
+| `DISK` | path of the VM's `.vdi` (host side) | `$HOME/VirtualBox VMs/$VM/$VM.vdi` | [section 2](#2-download-the-iso-and-create-the-vm) |
 
 ## 2. Download the ISO and create the VM
 
@@ -95,7 +134,7 @@ wget -N -P "$HOME/goinfre" "$URL/$ISO"
 ISO=$HOME/goinfre/$ISO
 ```
 
-This fetches the current standard live image (text only, around 2 GB). `mkdir -p` creates `~/goinfre` if it does not exist and does nothing if it does. `-P` tells `wget` to save the file into that directory, whatever your current directory is, and `-N` skips the download if you already have an up-to-date copy there. `ISO` ends up as the absolute path of the file in `~/goinfre`, which is what the `VBoxManage` call in 2.2 needs.
+This fetches the current standard live image (text only, around 2 GB). `mkdir -p` creates `~/goinfre` if it does not exist and does nothing if it does. `-P` tells `wget` to save the file into that directory, whatever your current directory is, and `-N` skips the download if you already have an up-to-date copy there. `ISO` ends up as the absolute path of the file in `~/goinfre`, which is what the `VBoxManage` call in [2.2](#22-create-the-vm) needs.
 
 ### 2.2 Create the VM
 
@@ -117,7 +156,7 @@ The two NAT rules forward host port 2222 to the live system's SSH (22) and host 
 
 ## 3. Boot the live ISO and get SSH
 
-You type into the VirtualBox window only in 3.2 and at the disk passphrase prompt in 8.1. Everything else runs over SSH.
+You type into the VirtualBox window only in [3.2](#32-install-ssh) and at the disk passphrase prompt in [8.1](#81-start-the-vm-and-unlock-the-disk). Everything else runs over SSH.
 
 ### 3.1 Boot the live ISO
 
@@ -190,7 +229,7 @@ VG=LVMGroup
 LVS=(root:/ home:/home var:/var var-log:/var/log srv:/srv tmp:/tmp)
 ```
 
-`LVS` is read in order. `root` comes first because everything else is mounted under it, and in the bonus layout `var` comes before `var-log` for a reason you will meet in 4.7. Swap is not in the list because it is not mounted anywhere.
+`LVS` is read in order. `root` comes first because everything else is mounted under it, and in the bonus layout `var` comes before `var-log` for a reason you will meet in [4.7](#47-mount-everything). Swap is not in the list because it is not mounted anywhere.
 
 ### 4.1 Look at the disk
 
@@ -245,7 +284,7 @@ cryptsetup luksFormat --label cryptroot /dev/sda5
 cryptsetup asks you to confirm by typing `YES` in capitals, then asks for the passphrase twice. The label `cryptroot` is how `/etc/crypttab` will find this partition later, so keep it exactly as written.
 
 > [!WARNING]
-> Write the passphrase down somewhere safe before you continue. You need it to unlock the disk at every boot, and your evaluator will need it at the defense. If you forget it, the data is gone for good: there is no recovery, and the only option is to start over from section 4.
+> Write the passphrase down somewhere safe before you continue. You need it to unlock the disk at every boot, and your evaluator will need it at the defense. If you forget it, the data is gone for good: there is no recovery, and the only option is to start over from [section 4](#4-partition-encrypt-and-mount).
 
 ```bash
 cryptsetup open /dev/sda5 sda5_crypt
@@ -311,7 +350,7 @@ mkswap "/dev/$VG/swap"
 swapon "/dev/$VG/swap"
 ```
 
-Turning swap on now is not just tidiness. `genfstab` in section 5 reports what is active, and it needs to see swap.
+Turning swap on now is not just tidiness. `genfstab` in [section 5](#5-install-the-base-system) reports what is active, and it needs to see swap.
 
 ### 4.7 Mount everything
 
@@ -489,7 +528,7 @@ passwd root
 passwd "$LOGIN"
 ```
 
-These are placeholders until the password policy is in place (see section 11).
+These are placeholders until the password policy is in place (see [section 11](#11-whats-next)).
 
 ### 6.9 sudo
 
@@ -506,7 +545,7 @@ apt -y install grub-pc
 apt -y install linux-image-amd64
 ```
 
-Installing the kernel generates the initramfs using the `crypttab` from 6.6, and it also brings AppArmor along, which the subject wants running at boot. Then install GRUB to the disk and generate its config:
+Installing the kernel generates the initramfs using the `crypttab` from [6.6](#66-disk-unlock-configuration), and it also brings AppArmor along, which the subject wants running at boot. Then install GRUB to the disk and generate its config:
 
 ```bash
 grub-install --target=i386-pc /dev/sda
@@ -577,7 +616,7 @@ cryptsetup close sda5_crypt
 poweroff
 ```
 
-Each command undoes one layer of section 4 from the top down: filesystems, swap, volume group, LUKS. Skip a layer and the next one complains that the device is busy. `poweroff` ends your SSH session and shuts the VM down.
+Each command undoes one layer of [section 4](#4-partition-encrypt-and-mount) from the top down: filesystems, swap, volume group, LUKS. Skip a layer and the next one complains that the device is busy. `poweroff` ends your SSH session and shuts the VM down.
 
 ### 7.3 Detach the ISO
 
@@ -607,12 +646,12 @@ The VM window shows a passphrase prompt:
 Please unlock disk sda5_crypt:
 ```
 
-Type the LUKS passphrase, then log in as your user with the password you set in 6.8.
+Type the LUKS passphrase, then log in as your user with the password you set in [6.8](#68-users-and-passwords).
 
 <details>
 <summary>Troubleshooting: the unlock prompt never appears or the VM boots the live ISO</summary>
 
-If you land in the live system again, the ISO is still attached: power the VM off and repeat 7.3. If GRUB or the initramfs complains instead, the cause is almost always `crypttab` being wrong or missing when the kernel was installed. Follow the recipe in [section 10](#10-recovery-if-something-breaks).
+If you land in the live system again, the ISO is still attached: power the VM off and repeat [7.3](#73-detach-the-iso). If GRUB or the initramfs complains instead, the cause is almost always `crypttab` being wrong or missing when the kernel was installed. Follow the recipe in [section 10](#10-recovery-if-something-breaks).
 
 </details>
 
@@ -753,9 +792,9 @@ Neither VM may have a snapshot. `VBoxManage snapshot "$VM" list` should list non
 
 ### Re-enter the chroot from a fresh live ISO
 
-1. If the ISO is detached, attach it again with the last `storageattach` line from 2.2 (re-paste `VM` and `ISO` first). Then redo 3.1 to 3.4: a fresh live system has forgotten `openssh-server`.
-2. Repeat the apt line from 4.3.
-3. Paste the variables block for your layout from 4.0.
+1. If the ISO is detached, attach it again with the last `storageattach` line from [2.2](#22-create-the-vm) (re-paste `VM` and `ISO` first). Then redo [3.1](#31-boot-the-live-iso) to [3.4](#34-become-root): a fresh live system has forgotten `openssh-server`.
+2. Repeat the apt line from [4.3](#43-install-the-tools).
+3. Paste the variables block for your layout from [4.0](#40-set-the-variables).
 4. Open the LUKS container and activate the volume group (you type the passphrase):
 
 ```bash
@@ -763,8 +802,8 @@ cryptsetup open /dev/sda5 sda5_crypt
 vgchange -ay "$VG"
 ```
 
-5. Run the mount block from 4.7 again. It is safe on a disk that already has everything on it. The order is the same: root first, `/var` before `/var/log`.
-6. Enter the chroot and re-paste the block from 6.2:
+5. Run the mount block from [4.7](#47-mount-everything) again. It is safe on a disk that already has everything on it. The order is the same: root first, `/var` before `/var/log`.
+6. Enter the chroot and re-paste the block from [6.2](#62-set-the-variables-and-the-red-prompt):
 
 ```bash
 arch-chroot /mnt
@@ -772,7 +811,7 @@ arch-chroot /mnt
 
 ### debootstrap died halfway
 
-Unmount everything, then redo the filesystems from 4.6 (mkfs asks for confirmation on volumes that already hold a filesystem, answer `y`), mount again with 4.7 and rerun 5.1.
+Unmount everything, then redo the filesystems from [4.6](#46-create-the-filesystems-and-swap) (mkfs asks for confirmation on volumes that already hold a filesystem, answer `y`), mount again with [4.7](#47-mount-everything) and rerun [5.1](#51-run-debootstrap).
 
 ```bash
 umount -R /mnt
@@ -780,7 +819,7 @@ umount -R /mnt
 
 ### You typed the wrong passphrase or cannot unlock at boot
 
-At the `cryptsetup open` prompt a wrong passphrase just prints an error. Run the command again. If the installed system will not unlock at boot, re-enter the chroot with the recipe above, check that `/etc/crypttab` contains the line from 6.6 and rebuild the initramfs:
+At the `cryptsetup open` prompt a wrong passphrase just prints an error. Run the command again. If the installed system will not unlock at boot, re-enter the chroot with the recipe above, check that `/etc/crypttab` contains the line from [6.6](#66-disk-unlock-configuration) and rebuild the initramfs:
 
 ```bash
 update-initramfs -u
@@ -791,6 +830,6 @@ update-initramfs -u
 ## 11. What's next
 
 > [!IMPORTANT]
-> The subject requires you to change all passwords on the machine once the password policy is in place, root included. The ones you set in 6.8 are placeholders.
+> The subject requires you to change all passwords on the machine once the password policy is in place, root included. The ones you set in [6.8](#68-users-and-passwords) are placeholders.
 
 The minimal system ships without `man`. Install it with `sudo apt install man-db` when you need the manuals.
