@@ -735,19 +735,19 @@ sda                   8:0    0    4G  0 disk
 <summary>Expected lsblk, bonus layout (4 GB disk)</summary>
 
 ```text
-NAME                   MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINTS
-sda                      8:0    0    4G  0 disk
-├─sda1                   8:1    0  256M  0 part  /boot
-├─sda2                   8:2    0    1K  0 part
-└─sda5                   8:5    0  3.7G  0 part
-  └─sda5_crypt         254:0    0  3.7G  0 crypt
-    ├─LVMGroup-swap    254:1    0  256M  0 lvm   [SWAP]
-    ├─LVMGroup-home    254:2    0  256M  0 lvm   /home
-    ├─LVMGroup-var     254:3    0    1G  0 lvm   /var
-    ├─LVMGroup-srv     254:4    0  128M  0 lvm   /srv
-    ├─LVMGroup-tmp     254:5    0  256M  0 lvm   /tmp
+NAME                    MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINTS
+sda                       8:0    0    4G  0 disk
+├─sda1                    8:1    0  256M  0 part  /boot
+├─sda2                    8:2    0    1K  0 part
+└─sda5                    8:5    0  3.7G  0 part
+  └─sda5_crypt          254:0    0  3.7G  0 crypt
+    ├─LVMGroup-swap     254:1    0  256M  0 lvm   [SWAP]
+    ├─LVMGroup-home     254:2    0  256M  0 lvm   /home
+    ├─LVMGroup-var      254:3    0    1G  0 lvm   /var
+    ├─LVMGroup-srv      254:4    0  128M  0 lvm   /srv
+    ├─LVMGroup-tmp      254:5    0  256M  0 lvm   /tmp
     ├─LVMGroup-var--log 254:6    0  256M  0 lvm   /var/log
-    └─LVMGroup-root    254:7    0  1.6G  0 lvm   /
+    └─LVMGroup-root     254:7    0  1.6G  0 lvm   /
 ```
 
 `var--log` has two dashes because LVM doubles the dash in the name when it builds the device-mapper name. The subject's example shows the same.
