@@ -788,7 +788,7 @@ Permission denied, please try again.
 
 </details>
 
-### 8.6 Optional: log in with a key instead of a password
+### 8.6 Optional: SSH passwordless login
 
 **📍 Host terminal**
 
