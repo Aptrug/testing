@@ -75,6 +75,7 @@ flowchart LR
 | `VG` | LVM volume group name | `LVMGroup` | section 4 |
 | `LVS` | ordered list of `name:mountpoint` for every logical volume that gets a filesystem | depends on layout | section 4 |
 | `LOGIN` | your username; the hostname is `LOGIN` followed by `42` | `wil` | section 6 |
+| `CODENAME` | Debian release name, read from the live ISO | `trixie` | section 5 |
 | `TIMEZONE` | a name from the tz database | `UTC` | section 6 |
 | `VM` | VM name, used by every `VBoxManage` call (host side) | `born2beroot` | section 2 |
 | `ISO` | absolute path of the live ISO (host side) | the downloaded file | section 2 |
@@ -346,10 +347,11 @@ Check with `lsblk`: every logical volume should be mounted under `/mnt`, and swa
 ### 5.1 Run debootstrap
 
 ```bash
-debootstrap --variant=minbase trixie /mnt http://deb.debian.org/debian
+CODENAME=$(. /etc/os-release && echo "$VERSION_CODENAME")
+debootstrap --variant=minbase "$CODENAME" /mnt http://deb.debian.org/debian
 ```
 
-This downloads and unpacks a minimal Debian into `/mnt`, which is your new root filesystem. It takes a few minutes depending on your connection. If it fails or gets interrupted, see [section 10](#10-recovery-if-something-breaks).
+The first line reads the release name (`trixie`) from the live system itself, so the installed system always matches the ISO you booted. The `. /etc/os-release` runs inside `$(...)` so its other variables do not leak into your shell. `debootstrap` then downloads and unpacks a minimal Debian into `/mnt`, which is your new root filesystem. It takes a few minutes depending on your connection. If it fails or gets interrupted, see [section 10](#10-recovery-if-something-breaks).
 
 <details>
 <summary>Expected last line</summary>
