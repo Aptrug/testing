@@ -540,10 +540,6 @@ On a BIOS/MBR disk, `grub-install` puts GRUB's core image in the gap before the 
 ### 6.11 Network
 
 ```bash
-[ -d /etc/systemd/network ] || mkdir /etc/systemd/network
-```
-
-```bash
 cat > /etc/systemd/network/20-wired.network <<'EOF'
 [Match]
 Name=en*
