@@ -265,7 +265,7 @@ cryptsetup luksFormat --label cryptroot /dev/sda5
 cryptsetup asks you to confirm by typing `YES` in capitals, then asks for the passphrase twice. The label `cryptroot` is how `/etc/crypttab` will find this partition later, so keep it exactly as written.
 
 > [!WARNING]
-> Write the passphrase down somewhere safe before you continue. You need it to unlock the disk at every boot, and your evaluator will need it at the defense. If you forget it, the data is gone for good: there is no recovery, and the only option is to start over from section 4.
+> Write the passphrase down somewhere safe before you continue. You need it to unlock the disk at every boot, and your evaluator will need it at the defense. Unlike the root and user passwords, which you can reset from a live ISO, this one cannot be recovered: if you forget it, the data is gone for good, and the only option is to start over from section 4.
 
 ```bash
 cryptsetup open /dev/sda5 sda5_crypt
