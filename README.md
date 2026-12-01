@@ -141,12 +141,23 @@ sudo apt install -y openssh-server
 **📍 Host terminal**
 
 ```bash
-ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 user@localhost
+ssh -p 2222 user@localhost
 ```
 
 The live image's default account is `user` with password `live`.
 
-Every boot of the live ISO is a brand new machine with brand new SSH host keys, so a normal `ssh` would refuse to connect with a "REMOTE HOST IDENTIFICATION HAS CHANGED" warning. The two `-o` options make SSH skip the host key check and keep it out of your `known_hosts` file. That is safe here because the connection never leaves your machine, but do not use these options for real remote servers.
+<details>
+<summary>Troubleshooting: "REMOTE HOST IDENTIFICATION HAS CHANGED"</summary>
+
+Every boot of the live ISO is a brand new machine with brand new SSH host keys, so your host remembers a key that no longer matches and `ssh` refuses to connect. Connect with these options instead:
+
+```bash
+ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 2222 user@localhost
+```
+
+The two `-o` options make SSH skip the host key check and keep it out of your `known_hosts` file. That is safe here because the connection never leaves your machine, but do not use these options for real remote servers.
+
+</details>
 
 ### 3.4 Become root
 
