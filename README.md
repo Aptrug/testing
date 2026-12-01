@@ -584,12 +584,6 @@ The red prompt disappears and you are back in the live shell.
 
 **📍 Live ISO, as root**
 
-Variables for this phase:
-
-```bash
-VG=LVMGroup
-```
-
 ### 7.1 Give the installed system a DNS server
 
 ```bash
@@ -601,6 +595,7 @@ The installed system has no resolver configured, so we hand it VirtualBox's buil
 ### 7.2 Unmount and close, in this order
 
 ```bash
+VG=LVMGroup
 umount -R /mnt
 swapoff "/dev/$VG/swap"
 vgchange -an "$VG"
