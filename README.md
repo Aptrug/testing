@@ -79,6 +79,9 @@ flowchart TD
     VG --> LV2["swap"]
     VG --> LV3["home: /home"]
     VG --> LV4["bonus layout only: var, var-log, srv, tmp"]
+    LV4 ~~~ PAD[" <br/> <br/> "]
+    classDef hidden fill:none,stroke:none,color:none
+    class PAD hidden
 ```
 
 And the chain of events at boot, which is the reason the order of some steps below matters:
@@ -91,6 +94,9 @@ flowchart LR
     D --> E["initramfs asks for the passphrase and opens sda5_crypt, as listed in crypttab"]
     E --> F["LVM activates LVMGroup"]
     F --> G["Root is mounted and systemd takes over"]
+    F ~~~ PAD[" <br/> <br/> "]
+    classDef hidden fill:none,stroke:none,color:none
+    class PAD hidden
 ```
 
 ### Variables used in this guide
