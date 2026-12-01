@@ -249,7 +249,7 @@ printf '%s\n' o n '' '' '' +256M n e '' '' '' n '' '' w | fdisk /dev/sda
 
 Each argument is one answer to an fdisk prompt, and `''` is Enter, the default.
 
-This creates `sda1` (primary, 256 MB, for `/boot`), `sda2` (extended, all the rest) and `sda5` (logical, inside `sda2`, for LUKS). The first sector stays at the default 2048, which leaves the gap GRUB needs before `sda1`. Check the result:
+This creates `sda1` (primary, 256 MB, for `/boot`), `sda2` (extended, all the rest) and `sda5` (logical, inside `sda2`, for LUKS). Check the result:
 
 ```bash
 fdisk -l /dev/sda
