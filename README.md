@@ -781,7 +781,7 @@ Your submission includes a `signature.txt` with the SHA-1 hash of the VM's `.vdi
 > [!CAUTION]
 > Hash the `.vdi` only with the VM powered off, and never boot the original VM after that. Any boot writes to the disk, the hash changes, and a signature that does not match gives grade 0.
 >
-> The evaluator must work on a clone, and never on a linked one.
+> The evaluator must work on a clone, never on the original. Once the evaluation is over, delete the clone together with its files, so that only the original remains.
 
 **📍 Host terminal**
 
@@ -792,7 +792,7 @@ DISK="$DIR/$VM/$VM.vdi"
 sha1sum "$DISK"
 ```
 
-Paste the result into `signature.txt`. Then make the clone the evaluator will use. This guide leaves that part to you: familiarize yourself with cloning a VM in the VirtualBox GUI (right-click the VM, then **Clone**) and make a **full** clone, as the caution above says.
+Paste the result into `signature.txt`. Then make the clone the evaluator will use. This guide leaves that part to you: familiarize yourself with cloning a VM in the VirtualBox GUI (right-click the VM, then **Clone**) and make a **full** clone, not a linked one, which keeps depending on the original disk.
 
 > [!IMPORTANT]
 > Put the cloned image in `~/goinfre` too. Storage outside `~/goinfre` isn't enough, so do not leave the clone in VirtualBox's default `~/VirtualBox VMs` folder. Set the clone's path to a folder inside `~/goinfre` in the clone wizard.
@@ -835,4 +835,4 @@ The subject wants `monitoring.sh` to broadcast to all terminals (with `wall`) at
 - **cron:** install it with `sudo apt install cron`. This is the one the subject points at ("take a look at `cron`").
 - **A systemd timer:** nothing to install, since systemd is already there. You write a `.service` that runs the script and a `.timer` that starts it at boot and every 10 minutes.
 
-Pick one and be ready to explain it at the defense.
+Pick one and be ready to explain it at the defense. You will be asked to stop the script from running without modifying it: with cron that means stopping the cron service, with a timer it means stopping the timer unit.
