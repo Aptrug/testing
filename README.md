@@ -40,6 +40,7 @@ The Debian installer works fine. This guide exists because the installer hides e
 
 - Every phase starts with a small variables block. Variables vanish when you open a new shell, enter the chroot or reconnect over SSH, so re-paste the block whenever that happens.
 - A banner such as "📍 Live ISO, as root" tells you where a step runs.
+- `jdoe` is a placeholder for your own login. Two steps need you to change it before you paste: 6.2 and 8.2.
 - If something goes wrong and you want to start over from zero, [section 10](#10-start-over) has the commands that wipe the VM and keep the ISO.
 
 ### Terms you should know
@@ -432,6 +433,9 @@ arch-chroot /mnt
 
 **📍 Inside the chroot**
 
+> [!IMPORTANT]
+> Change `jdoe` to your own login before you paste this block. The hostname, your user account and the SSH commands later all come from it.
+
 ```bash
 LOGIN=jdoe
 TIMEZONE=Africa/Casablanca
@@ -439,7 +443,7 @@ export DEBIAN_FRONTEND=noninteractive
 PS1='\[\e[01;31m\]chroot@\h\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]\$ '
 ```
 
-Replace `jdoe` with your own login if it differs. `DEBIAN_FRONTEND=noninteractive` stops package installs from opening dialog screens. The `PS1` line makes the prompt red and starts it with `chroot@`, so you can always tell this shell from the live one.
+`DEBIAN_FRONTEND=noninteractive` stops package installs from opening dialog screens. The `PS1` line makes the prompt red and starts it with `chroot@`, so you can always tell this shell from the live one.
 
 ### 6.3 Locale
 
@@ -664,11 +668,14 @@ Type the LUKS passphrase and wait until the login prompt appears. Do not log in 
 
 **📍 Host terminal**
 
+> [!IMPORTANT]
+> Replace `jdoe` with your own login in the command below.
+
 ```bash
 ssh -p 2223 jdoe@localhost
 ```
 
-Use your own login if it is not `jdoe`. Accept the fingerprint and enter the user password you set in 6.8. You are in on port 4242 through the forward. Stay connected for 8.3 and 8.4.
+Accept the fingerprint and enter the user password you set in 6.8. You are in on port 4242 through the forward. Stay connected for 8.3 and 8.4.
 
 ### 8.3 Check the system
 
@@ -682,6 +689,8 @@ head -n 2 /etc/os-release
 
 <details>
 <summary>Expected output</summary>
+
+Shown for the login `jdoe`. Yours will show your own login instead.
 
 ```text
 jdoe42
