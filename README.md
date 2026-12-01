@@ -792,15 +792,10 @@ DISK="$DIR/$VM/$VM.vdi"
 sha1sum "$DISK"
 ```
 
-Paste the result into `signature.txt`. Then create the clone the evaluator will use. Plain `clonevm` makes a full clone of the current state, so do not add `--options link`:
+Paste the result into `signature.txt`. Then make the clone the evaluator will use. This guide leaves that part to you: familiarize yourself with cloning a VM in the VirtualBox GUI (right-click the VM, then **Clone**) and make a **full** clone, as the caution above says.
 
-```bash
-VBoxManage clonevm "$VM" --name "${VM}-eval" --basefolder "$DIR" --register
-```
-
-`--basefolder "$DIR"` keeps the clone in the same folder as everything else (`$DIR/${VM}-eval/`) instead of `~/VirtualBox VMs`.
-
-Neither VM may have a snapshot. `VBoxManage snapshot "$VM" list` should list none.
+> [!IMPORTANT]
+> Put the cloned image in `~/goinfre` too. Storage outside `~/goinfre` isn't enough, so do not leave the clone in VirtualBox's default `~/VirtualBox VMs` folder. Set the clone's path to a folder inside `~/goinfre` in the clone wizard.
 
 ## 10. Start over
 
@@ -834,3 +829,10 @@ Then go back to [section 2.1](#21-download-the-live-iso). The download is skippe
 The minimal system ships without a text editor, and you need one to edit the config files for the password policy and the sudo rules. Install one with `sudo apt install nano`, or `vim` if you prefer it.
 
 It also ships without `man`. Install it with `sudo apt install man-db` when you need the manuals.
+
+The subject wants `monitoring.sh` to broadcast to all terminals (with `wall`) at startup and then every 10 minutes, so something has to schedule it, and the minimal system has no scheduler for that yet. You have two options:
+
+- **cron:** install it with `sudo apt install cron`. This is the one the subject points at ("take a look at `cron`").
+- **A systemd timer:** nothing to install, since systemd is already there. You write a `.service` that runs the script and a `.timer` that starts it at boot and every 10 minutes.
+
+Pick one and be ready to explain it at the defense. You will be asked to stop the script from running without modifying it: with cron that means stopping the cron service, with a timer it means stopping the timer unit.
