@@ -2,7 +2,7 @@
 
 A step-by-step guide to building a minimal Debian 13 (trixie) server by hand: LUKS encryption, LVM inside it, an unencrypted `/boot`, GRUB on a BIOS/MBR disk, SSH on port 4242 and a sudo user.
 
-Tested with: VirtualBox 7.0 on an x86_64 host, Debian 13 (trixie), BIOS/MBR (EFI off). UTM and ARM hosts are out of scope.
+Tested with: VirtualBox 7.0 on an x86_64 host, Debian 13 (trixie), BIOS/MBR (EFI off).
 
 ## Why not just use the installer?
 
