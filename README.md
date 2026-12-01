@@ -87,14 +87,14 @@ flowchart TD
 And the chain of events at boot, which is the reason the order of some steps below matters:
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["BIOS reads the MBR"] --> B["GRUB (core image in the gap before sda1)"]
     B --> C["GRUB reads /boot on sda1: grub.cfg, kernel, initramfs"]
     C --> D["Kernel starts with the initramfs in RAM"]
     D --> E["initramfs asks for the passphrase and opens sda5_crypt, as listed in crypttab"]
     E --> F["LVM activates LVMGroup"]
     F --> G["Root is mounted and systemd takes over"]
-    F ~~~ PAD[" <br/> <br/> "]
+    G ~~~ PAD[" <br/> <br/> "]
     classDef hidden fill:none,stroke:none,color:none
     class PAD hidden
 ```
