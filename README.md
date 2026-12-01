@@ -76,7 +76,7 @@ flowchart LR
 | `LVS` | ordered list of `name:mountpoint` for every logical volume that gets a filesystem | depends on layout | section 4 |
 | `LOGIN` | your username; the hostname is `LOGIN` followed by `42` | `jdoe` | section 6 |
 | `CODENAME` | Debian release name, read from the live ISO | `trixie` | section 5 |
-| `TIMEZONE` | a name from the tz database | `UTC` | section 6 |
+| `TIMEZONE` | a name from the tz database | `Africa/Casablanca` | section 6 |
 | `VM` | VM name, used by every `VBoxManage` call (host side) | `born2beroot` | section 2 |
 | `ISO` | absolute path of the live ISO (host side) | the downloaded file | section 2 |
 | `DISK` | path of the VM's `.vdi` (host side) | `$HOME/VirtualBox VMs/$VM/$VM.vdi` | section 2 |
@@ -388,7 +388,7 @@ arch-chroot /mnt
 
 ```bash
 LOGIN=jdoe
-TIMEZONE=UTC
+TIMEZONE=Africa/Casablanca
 export DEBIAN_FRONTEND=noninteractive
 PS1='\[\e[01;31m\]chroot@\h\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\]\$ '
 ```
