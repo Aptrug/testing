@@ -400,11 +400,11 @@ Replace `jdoe` with your own login if it differs. `DEBIAN_FRONTEND=noninteractiv
 **📍 Inside the chroot**
 
 ```bash
-apt --yes install locales
+apt -y install locales
 ```
 
 ```bash
-sed --in-place 's/^# \(en_US.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+sed -i 's/^# \(en_US.UTF-8 UTF-8\)/\1/' /etc/locale.gen
 locale-gen
 ```
 
@@ -414,7 +414,7 @@ The `sed` command removes the leading `# ` from the `en_US.UTF-8 UTF-8` line in 
 
 ```bash
 echo "$TIMEZONE" > /etc/timezone
-ln --symbolic --force "/usr/share/zoneinfo/$TIMEZONE" /etc/localtime
+ln -sf "/usr/share/zoneinfo/$TIMEZONE" /etc/localtime
 ```
 
 ### 6.5 Hostname
@@ -441,7 +441,7 @@ This heredoc delimiter is not quoted, unlike the later ones, on purpose: it lets
 This step has to happen before the kernel goes in. The kernel's initramfs is generated at install time, and it only knows about your encrypted disk if `crypttab` is already there.
 
 ```bash
-apt --yes install cryptsetup-initramfs lvm2
+apt -y install cryptsetup-initramfs lvm2
 ```
 
 ```bash
@@ -460,7 +460,7 @@ At boot the kernel has to mount a root filesystem that sits inside an encrypted 
 ### 6.7 SSH on port 4242
 
 ```bash
-apt --yes install openssh-server
+apt -y install openssh-server
 ```
 
 ```bash
@@ -477,7 +477,7 @@ The subject requires port 4242 and no SSH login as root. The drop-in file in `ss
 
 ```bash
 groupadd user42
-useradd --create-home --shell /bin/bash --groups sudo,user42 "$LOGIN"
+useradd -m -s /bin/bash -G sudo,user42 "$LOGIN"
 ```
 
 Now set the passwords. Each command prompts twice:
@@ -495,7 +495,7 @@ These are placeholders until the password policy is in place (see section 11).
 ### 6.9 sudo
 
 ```bash
-apt --yes install sudo
+apt -y install sudo
 ```
 
 Your user is already in the `sudo` group, which is enough for sudo to work. Hardening its rules comes later.
@@ -503,8 +503,8 @@ Your user is already in the `sudo` group, which is enough for sudo to work. Hard
 ### 6.10 Kernel and bootloader
 
 ```bash
-apt --yes install grub-pc
-apt --yes install linux-image-amd64
+apt -y install grub-pc
+apt -y install linux-image-amd64
 ```
 
 Installing the kernel generates the initramfs using the `crypttab` from 6.6, and it also brings AppArmor along, which the subject wants running at boot. Then install GRUB to the disk and generate its config:
