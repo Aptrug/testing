@@ -862,6 +862,8 @@ Whichever you pick, be ready to explain it at the defense.
 > [!IMPORTANT]
 > Once the password policy is in place, the subject requires you to change all passwords on the machine, root included. The ones you set in 6.8 are placeholders.
 
+---
+
 > [!NOTE]
 > **This is where the guide ends, and where you take over.**
 >
