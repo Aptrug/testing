@@ -262,7 +262,7 @@ apt install -y cryptsetup debootstrap arch-install-scripts
 cryptsetup luksFormat --label cryptroot /dev/sda5
 ```
 
-cryptsetup asks you to confirm by typing `YES` in capitals, then asks for the passphrase twice. The label `cryptroot` is how `/etc/crypttab` will find this partition later, so keep it exactly as written.
+cryptsetup asks you to confirm by typing `YES` in capitals, then asks for the passphrase twice. The subject's strong password policy covers the accounts on the machine, not this passphrase, so it can be as short and simple as you like. The label `cryptroot` is how `/etc/crypttab` will find this partition later, so keep it exactly as written.
 
 > [!WARNING]
 > Write the passphrase down somewhere safe before you continue. You need it to unlock the disk at every boot, and your evaluator will need it at the defense. Unlike the root and user passwords, which you can reset from a live ISO, this one cannot be recovered: if you forget it, the data is gone for good, and the only option is to start over from section 4.
