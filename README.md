@@ -788,6 +788,31 @@ Permission denied, please try again.
 
 </details>
 
+### 8.6 Optional: log in with a key instead of a password
+
+**📍 Host terminal**
+
+This is a convenience for your own work on the VM. Skip it if you don't care about typing the password. It must happen before section 9, because it writes a file to the VM's disk.
+
+> [!IMPORTANT]
+> Replace `jdoe` with your own login in the command below.
+
+```bash
+[ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519
+ssh-copy-id -p 2223 jdoe@localhost
+```
+
+The first line creates a key pair on your host, but only if you don't already have one (it asks for an optional passphrase, and pressing Enter twice means none). `ssh-copy-id` logs in once with the password from 6.8 and appends your public key to `~jdoe/.ssh/authorized_keys` on the VM, with the right permissions. Check that it worked:
+
+```bash
+ssh -p 2223 jdoe@localhost
+```
+
+You should land in a shell without being asked for the account password. If you gave the key a passphrase, you are asked for that instead, which is your key's passphrase, not the account password.
+
+> [!WARNING]
+> Leave password login enabled on the VM. Don't set `PasswordAuthentication no` in `sshd_config`. Your evaluator logs in to the clone with your user password at the defense, and the clone has no copy of your private key. Also keep sudo asking for a password: key login only replaces the SSH password, and the subject's sudo rules apply on top of it.
+
 ## 9. Signature and clone
 
 Your submission includes a `signature.txt` with the SHA-1 hash of the VM's `.vdi` disk file. The hash is compared with your VM at the defense.
