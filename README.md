@@ -78,7 +78,7 @@ flowchart LR
 | `CODENAME` | Debian release name, read from the live ISO | `trixie` | section 5 |
 | `TIMEZONE` | a name from the tz database | `Africa/Casablanca` | section 6 |
 | `DIR` | the one host folder that holds everything VirtualBox-related: ISO, VM config, disk, clone (host side) | `$HOME/goinfre/born2beroot` | section 2 |
-| `VM` | VM name, used by every `VBoxManage` call (host side) | `born2beroot` | section 2 |
+| `VM` | VM name, used by every `VBoxManage` call (host side) | `b2b-debian` | section 2 |
 | `ISO` | absolute path of the live ISO (host side) | `$DIR/debian-live-...-standard.iso` | section 2 |
 | `DISK` | path of the VM's `.vdi` (host side) | `$DIR/$VM/$VM.vdi` | section 2 |
 
@@ -104,7 +104,7 @@ This fetches the current standard live image (text only, around 2 GB). `DIR` is 
 ### 2.2 Create the VM
 
 ```bash
-VM=born2beroot
+VM=b2b-debian
 DISK="$DIR/$VM/$VM.vdi"
 VBoxManage createvm --name "$VM" --basefolder "$DIR" --ostype Debian_64 --default --register &&
 VBoxManage modifyvm "$VM" --memory 1024 &&
@@ -325,15 +325,15 @@ for entry in "${LVS[@]}"; do
   mp=${entry#*:}
   mkdir -p "/mnt$mp"
   mount "/dev/$VG/$lv" "/mnt$mp"
+  [ "$mp" = /tmp ] && chmod 1777 "/mnt$mp"
 done
 mkdir -p /mnt/boot
 mount /dev/sda1 /mnt/boot
-[ -d /mnt/tmp ] && chmod 1777 /mnt/tmp
 ```
 
 Order matters here. Root has to be mounted first, and in the bonus layout `/var` has to be mounted before `/var/log`. Mount them the other way round and `/var` covers your log volume, which then sits there unreachable and quietly empty. The `LVS` order already takes care of it.
 
-The last line sets the sticky bit on `/tmp` if you have a separate one. On the mandatory layout there is no `/mnt/tmp` yet and the line does nothing.
+The `chmod` line inside the loop sets the sticky bit and world-write permission on `/tmp`, but only when the volume being mounted is the `/tmp` one. A fresh ext4 volume is `755`, and `/tmp` has to be `1777`. On the mandatory layout there is no `tmp` volume, so the line never fires and debootstrap creates `/tmp` with the right permissions later. The `chmod` can make the loop end with a non-zero status when the last entry isn't `/tmp`, which is harmless here.
 
 <details>
 <summary>🛡️ Understand it: why /boot is not encrypted</summary>
@@ -588,7 +588,7 @@ Each command undoes one layer of section 4 from the top down: filesystems, swap,
 **📍 Host terminal**
 
 ```bash
-VM=born2beroot
+VM=b2b-debian
 VBoxManage storageattach "$VM" --storagectl SATA --port 1 --device 0 --type dvddrive --medium none
 ```
 
@@ -601,7 +601,7 @@ If the ISO stays attached, the VM may boot into the live system again instead of
 **📍 Host terminal, then the VirtualBox window**
 
 ```bash
-VM=born2beroot
+VM=b2b-debian
 VBoxManage startvm "$VM"
 ```
 
@@ -738,7 +738,7 @@ Your submission includes a `signature.txt` with the SHA-1 hash of the VM's `.vdi
 
 ```bash
 DIR=$HOME/goinfre/born2beroot
-VM=born2beroot
+VM=b2b-debian
 DISK="$DIR/$VM/$VM.vdi"
 sha1sum "$DISK"
 ```
@@ -760,7 +760,7 @@ Neither VM may have a snapshot. `VBoxManage snapshot "$VM" list` should list non
 
 ### Re-enter the chroot from a fresh live ISO
 
-1. If the ISO is detached, attach it again with the last `storageattach` line from 2.2 (re-paste the block from 2.1 first, which also restores `DIR` and `ISO` and skips the download because of `-N`, then `VM=born2beroot`). Then redo 3.1 to 3.4: a fresh live system has forgotten `openssh-server`.
+1. If the ISO is detached, attach it again with the last `storageattach` line from 2.2 (re-paste the block from 2.1 first, which also restores `DIR` and `ISO` and skips the download because of `-N`, then `VM=b2b-debian`). Then redo 3.1 to 3.4: a fresh live system has forgotten `openssh-server`.
 2. Repeat the apt line from 4.3.
 3. Paste the variables block for your layout from 4.0.
 4. Open the LUKS container and activate the volume group (you type the passphrase):
