@@ -19,8 +19,6 @@ The Debian installer works fine. This guide exists because the installer hides e
 - **It is a real skill.** Entering a chroot from a live ISO, opening a LUKS container, activating LVM and reinstalling GRUB are exactly what you do when a server refuses to boot. You will have done it once on purpose.
 - **Bragging rights.** You can brag that you installed Debian the hardcore way.
 
-This guide is built so that you do not get lost.
-
 ## Contents
 
 1. [Before you start](#1-before-you-start)
