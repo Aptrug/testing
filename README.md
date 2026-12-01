@@ -649,13 +649,6 @@ Please unlock disk sda5_crypt:
 
 Type the LUKS passphrase, then log in as your user with the password you set in 6.8.
 
-<details>
-<summary>Troubleshooting: the unlock prompt never appears or the VM boots the live ISO</summary>
-
-If you land in the live system again, the ISO is still attached: power the VM off and repeat 7.3. If GRUB or the initramfs complains instead, the cause is almost always `crypttab` being wrong or missing when the kernel was installed. Start over with [section 10](#10-start-over), and check that `/etc/crypttab` contains the line from 6.6 before you install the kernel.
-
-</details>
-
 ### 8.2 Check the system
 
 **📍 Installed system, as your user**
