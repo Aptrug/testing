@@ -831,7 +831,7 @@ The installed system is deliberately bare. Install what you will need for the re
   - **cron:** install it with `sudo apt install cron`. This is the one the subject points at ("take a look at `cron`").
   - **A systemd timer:** nothing to install, since systemd is already there. You write a `.service` that runs the script and a `.timer` that starts it at boot and every 10 minutes.
 
-Whichever you pick, be ready to explain it at the defense. You will be asked to stop the script from running without modifying it: with cron that means stopping the cron service, with a timer it means stopping the timer unit.
+Whichever you pick, be ready to explain it at the defense.
 
 > [!IMPORTANT]
 > Once the password policy is in place, the subject requires you to change all passwords on the machine, root included. The ones you set in 6.8 are placeholders.
