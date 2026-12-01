@@ -518,6 +518,9 @@ groupadd user42
 useradd -m -s /bin/bash -G sudo,user42 "$LOGIN"
 ```
 
+> [!TIP]
+> Do not spend time on these two passwords. Pick something short and simple (letters and digits are enough), because you will replace both of them once the password policy is in place. This is about the `root` and user passwords only: the LUKS passphrase from [4.4](#44-create-and-open-the-luks-container) is a different thing, so keep that one safe.
+
 Now set the passwords. Each command prompts twice:
 
 ```bash
