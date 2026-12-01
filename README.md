@@ -194,21 +194,27 @@ sudo -i
 
 ### 4.0 Set the variables
 
-Paste the block for your layout. Only one of the two.
+Open the section for the layout you picked in section 1 and paste only that block. The other one is not a follow-up step, it is the alternative.
 
-Mandatory layout:
+<details>
+<summary>Mandatory layout</summary>
 
 ```bash
 VG=LVMGroup
 LVS=(root:/ home:/home)
 ```
 
-Bonus layout:
+</details>
+
+<details>
+<summary>Bonus layout</summary>
 
 ```bash
 VG=LVMGroup
 LVS=(root:/ home:/home var:/var var-log:/var/log srv:/srv tmp:/tmp)
 ```
+
+</details>
 
 `LVS` is read in order. `root` comes first because everything else is mounted under it, and in the bonus layout `var` comes before `var-log` for a reason you will meet in 4.7. Swap is not in the list because it is not mounted anywhere.
 
@@ -293,7 +299,10 @@ vgcreate turns the decrypted device into an LVM physical volume on the way. Now 
 
 These sizes are small on purpose, to keep the VM light. `root` takes whatever is left, so a bigger disk simply means a bigger root.
 
-Mandatory layout:
+Open the section for your layout and run only that block. Running both would fail on the second `swap`, because the volume already exists.
+
+<details>
+<summary>Mandatory layout</summary>
 
 ```bash
 lvcreate -L 256M -n swap "$VG"
@@ -301,7 +310,10 @@ lvcreate -L 256M -n home "$VG"
 lvcreate -l 100%FREE -n root "$VG"
 ```
 
-Bonus layout:
+</details>
+
+<details>
+<summary>Bonus layout</summary>
 
 ```bash
 lvcreate -L 256M -n swap "$VG"
@@ -312,6 +324,8 @@ lvcreate -L 256M -n tmp "$VG"
 lvcreate -L 256M -n var-log "$VG"
 lvcreate -l 100%FREE -n root "$VG"
 ```
+
+</details>
 
 `root` goes last on purpose: `100%FREE` means whatever remains after the others.
 
