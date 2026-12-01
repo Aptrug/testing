@@ -40,7 +40,7 @@ The Debian installer works fine. This guide exists because building the system b
 
 - Every phase starts with a small variables block. Variables vanish when you open a new shell, enter the chroot or reconnect over SSH, so re-paste the block whenever that happens.
 - A banner such as "📍 Live ISO, as root" tells you where a step runs.
-- `jdoe` is a placeholder for your own login. Two steps need you to change it before you paste: 6.2 and 8.2.
+- `jdoe` is a placeholder for your own login. Three steps need you to change it before you paste: 6.2, 8.2 and 8.6.
 - If something goes wrong and you want to start over from zero, [section 10](#10-start-over) has the commands that wipe the VM and keep the ISO.
 
 ### Terms you should know
