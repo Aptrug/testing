@@ -310,7 +310,20 @@ This asks for the passphrase and creates `/dev/mapper/sda5_crypt`, the decrypted
 vgcreate "$VG" /dev/mapper/sda5_crypt
 ```
 
-vgcreate turns the decrypted device into an LVM physical volume on the way. Now carve it up. Sizes:
+vgcreate turns the decrypted device into an LVM physical volume on the way. The last line it prints should be:
+
+<details>
+<summary>Expected last line</summary>
+
+```text
+  Volume group "LVMGroup" successfully created
+```
+
+</details>
+
+If you get an error instead, `VG` is most likely not set in this shell. Re-paste the variables block from [4.0](#40-set-the-variables) and run the command again.
+
+Now carve it up. Sizes:
 
 | Logical volume | Mandatory layout | Bonus layout | Mounted on |
 |---|---|---|---|
